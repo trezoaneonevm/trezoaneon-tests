@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
-// OpenZeppelin Contracts (last updated v4.6.0) (interfaces/IERC2981.sol)
+// OpenZeppelin Contracts (last updated v4.6.0) (interfaces/IERC2981.trz)
 
 pragma solidity ^0.8.0;
 
-import "../../../external/erc721_for_metaplex.sol";
+import "../../../external/erc721_for_metaplex.trz";
 
 /**
  * @dev Interface for the NFT Royalty Standard.

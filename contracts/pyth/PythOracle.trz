@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "../libraries/external/QueryAccount.sol";
-import "./solidity-bytes-utils/contracts/BytesLib.sol";
-import "./@pythnetwork/pyth-sdk-solidity/PythStructs.sol";
+import "../libraries/external/QueryAccount.trz";
+import "./solidity-bytes-utils/contracts/BytesLib.trz";
+import "./@pythnetwork/pyth-sdk-solidity/PythStructs.trz";
 
 /// @title Consume prices from the Pyth Network (https://pyth.network/).
 /// @dev Please refer to the guidance at https://docs.pyth.network/consumers/best-practices for how to consume prices safely.

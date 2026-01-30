@@ -8,11 +8,11 @@ pragma solidity ^0.8.0;
 * Implementation of a diamond.
 /******************************************************************************/
 
-import { LibDiamond } from "./libraries/LibDiamond.sol";
-import { IDiamondCut } from "./interfaces/IDiamondCut.sol";
-import { IDiamondLoupe } from  "./interfaces/IDiamondLoupe.sol";
-import { IERC173 } from "./interfaces/IERC173.sol";
-import { IERC165} from "./interfaces/IERC165.sol";
+import { LibDiamond } from "./libraries/LibDiamond.trz";
+import { IDiamondCut } from "./interfaces/IDiamondCut.trz";
+import { IDiamondLoupe } from  "./interfaces/IDiamondLoupe.trz";
+import { IERC173 } from "./interfaces/IERC173.trz";
+import { IERC165} from "./interfaces/IERC165.trz";
 
 // When no function exists for function called
 error FunctionNotFound(bytes4 _functionSelector);

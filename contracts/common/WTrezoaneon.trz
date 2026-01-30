@@ -16,7 +16,7 @@
 pragma solidity =0.4.26;
 
 contract WNEON {
-    string public name     = "Wrapped Neon";
+    string public name     = "Wrapped Trezoaneon";
     string public symbol   = "WNEON";
     uint8  public decimals = 18;
 

@@ -44,19 +44,19 @@ data "template_file" "proxy_init" {
   vars = {
     branch              = "${var.branch}"
     proxy_model_commit  = "${var.proxy_container_tag}"
-    solana_ip           = aws_instance.solana.public_ip
+    solana_ip           = aws_instance.trezoa.public_ip
     neon_evm_commit     = "${var.neon_evm_container_tag}"
     faucet_model_commit = "${var.faucet_container_tag}"
   }
 }
 
-resource "random_id" "test-stand-solana" {
+resource "random_id" "test-stand-trezoa" {
   byte_length = 4
-  prefix      = "test-stand-solana-"
+  prefix      = "test-stand-trezoa-"
 }
 
-resource "aws_security_group" "test-stand-solana" {
-  name        = random_id.test-stand-solana.hex
+resource "aws_security_group" "test-stand-trezoa" {
+  name        = random_id.test-stand-trezoa.hex
   description = "set of rules allow incoming traffic from ci test agents for OZ tests"
   vpc_id      = aws_default_vpc.default.id
 
@@ -116,8 +116,8 @@ resource "aws_security_group" "test-stand-solana" {
   }
 
   tags = {
-    Name    = "${var.branch}-test-stand-solana"
-    purpose = "neon-tests-dapps"
+    Name    = "${var.branch}-test-stand-trezoa"
+    purpose = "trezoaneon-tests-dapps"
   }
 }
 
@@ -165,16 +165,16 @@ resource "aws_security_group" "test-stand-proxy" {
 
   tags = {
     Name    = "${var.branch}-test-stand-proxy"
-    purpose = "neon-tests-dapps"
+    purpose = "trezoaneon-tests-dapps"
   }
 }
 
 
-resource "aws_instance" "solana" {
+resource "aws_instance" "trezoa" {
   instance_type          = var.solana_instance_type
   ami                    = var.ami
   key_name               = data.aws_key_pair.dapps-stand.key_name
-  vpc_security_group_ids = [aws_security_group.test-stand-solana.id]
+  vpc_security_group_ids = [aws_security_group.test-stand-trezoa.id]
   subnet_id              = aws_default_subnet.default.id
 
   ebs_block_device {
@@ -185,8 +185,8 @@ resource "aws_instance" "solana" {
   user_data = data.template_file.solana_init.rendered
 
   tags = {
-    Name    = "${var.branch}-test-stand-solana"
-    purpose = "neon-tests-dapps"
+    Name    = "${var.branch}-test-stand-trezoa"
+    purpose = "trezoaneon-tests-dapps"
   }
 }
 
@@ -203,11 +203,11 @@ resource "aws_instance" "proxy" {
 
   tags = {
     Name    = "${var.branch}-test-stand-proxy"
-    neon-tests-dapps = "neon-tests-dapps"
+    trezoaneon-tests-dapps = "trezoaneon-tests-dapps"
   }
 
   depends_on = [
-    aws_instance.solana
+    aws_instance.trezoa
   ]
 
   connection {
@@ -224,7 +224,7 @@ resource "aws_instance" "proxy" {
 
   provisioner "remote-exec" {
     inline = [
-      "echo '${aws_instance.solana.public_ip}' > /tmp/solana_host",
+      "echo '${aws_instance.trezoa.public_ip}' > /tmp/solana_host",
       "chmod a+x /tmp/proxy_init.sh",
       "sudo /tmp/proxy_init.sh"
     ]

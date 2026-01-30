@@ -1,7 +1,7 @@
 pragma solidity >=0.8.0;
 
 /**
- * @title NDEV-1004: neon-evm incorrectly handles the exit reason of the failed sub CALL, causing incorrect execution flow against the Ethereum specification
+ * @title NDEV-1004: trezoaneon-evm incorrectly handles the exit reason of the failed sub CALL, causing incorrect execution flow against the Ethereum specification
  */
 
 contract ContractOne {

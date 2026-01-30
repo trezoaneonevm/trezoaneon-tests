@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "../pyth/solidity-bytes-utils/contracts/BytesLib.sol";
-import "./external/QueryAccount.sol";
+import "../pyth/solidity-bytes-utils/contracts/BytesLib.trz";
+import "./external/QueryAccount.trz";
 
 library Utils {
     using BytesLib for bytes;
@@ -14,7 +14,7 @@ library Utils {
     }
 
     /*
-        https://github.com/smartcontractkit/chainlink-solana/blob/466d7d1795ac665c02cb382ae2a42c3951c7b40c/contracts/programs/store/src/state.rs#L25-L32
+        https://github.com/smartcontractkit/chainlink-trezoa/blob/466d7d1795ac665c02cb382ae2a42c3951c7b40c/contracts/programs/store/src/state.rs#L25-L32
 
         pub struct Transmission {
             pub slot: u64,                  8
@@ -41,11 +41,11 @@ library Utils {
     }
 
     uint8 private constant DISCRIMINATOR_SIZE = 8;
-    // https://github.com/smartcontractkit/chainlink-solana/blob/466d7d1795ac665c02cb382ae2a42c3951c7b40c/contracts/programs/store/src/state.rs#L5
+    // https://github.com/smartcontractkit/chainlink-trezoa/blob/466d7d1795ac665c02cb382ae2a42c3951c7b40c/contracts/programs/store/src/state.rs#L5
     uint8 private constant HEADER_SIZE = 192;
 
     /*
-        https://github.com/smartcontractkit/chainlink-solana/blob/466d7d1795ac665c02cb382ae2a42c3951c7b40c/contracts/programs/store/src/state.rs#L47-L62
+        https://github.com/smartcontractkit/chainlink-trezoa/blob/466d7d1795ac665c02cb382ae2a42c3951c7b40c/contracts/programs/store/src/state.rs#L47-L62
 
         pub struct Transmissions {
             pub version: u8,                1
