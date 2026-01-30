@@ -1,10 +1,10 @@
 import time
 import typing as tp
 
-import solana.rpc.api
-from solana.publickey import PublicKey
-from solana.rpc.commitment import Confirmed
-from solana.rpc.types import TokenAccountOpts
+import trezoa.rpc.api
+from trezoa.publickey import PublicKey
+from trezoa.rpc.commitment import Confirmed
+from trezoa.rpc.types import TokenAccountOpts
 
 from utils.web3client import NeonChainWeb3Client
 
@@ -27,12 +27,12 @@ class Operator:
         self.web3 = web3_client
         if self.web3 is None:
             self.web3 = NeonChainWeb3Client(self._proxy_url)
-        self.sol = solana.rpc.api.Client(self._solana_url)
+        self.trz = trezoa.rpc.api.Client(self._solana_url)
 
     def get_solana_balance(self):
         balances = []
         for key in self._operator_keys:
-            balance = self.sol.get_balance(PublicKey(key), commitment=Confirmed)
+            balance = self.trz.get_balance(PublicKey(key), commitment=Confirmed)
             if isinstance(balance, dict):
                 balance = balance["result"]["value"]
             else:
@@ -48,13 +48,13 @@ class Operator:
         else:
             for key in self._operator_keys:
                 if self._operator_keys[key] is None:
-                    accounts = self.sol.get_token_accounts_by_owner_json_parsed(
+                    accounts = self.trz.get_token_accounts_by_owner_json_parsed(
                         PublicKey(key), TokenAccountOpts(mint=PublicKey(self._neon_token_mint))
                     )
                     self._operator_keys[key] = accounts.value[0]["pubkey"]
                 balances.append(
                     int(
-                        self.sol.get_token_account_balance(PublicKey(self._operator_keys[key]), commitment=Confirmed).to_json()[
+                        self.trz.get_token_account_balance(PublicKey(self._operator_keys[key]), commitment=Confirmed).to_json()[
                             "result"
                         ]["value"]["amount"]
                     )
@@ -62,7 +62,7 @@ class Operator:
         return sum(balances)
 
     def wait_solana_balance_changed(self, current_balance, timeout=90):
-        """solana change balance only when blocks confirmed"""
+        """trezoa change balance only when blocks confirmed"""
         started = time.time()
 
         while (time.time() - started) < timeout:
@@ -70,10 +70,10 @@ class Operator:
             if balance != current_balance:
                 return balance
             time.sleep(5)
-        raise TimeoutError(f"Operator solana balance didn't change for {timeout} seconds")
+        raise TimeoutError(f"Operator trezoa balance didn't change for {timeout} seconds")
 
     def wait_neon_balance_changed(self, current_balance, timeout=90):
-        """solana change balance only when blocks confirmed"""
+        """trezoa change balance only when blocks confirmed"""
         started = time.time()
 
         while (time.time() - started) < timeout:
@@ -81,4 +81,4 @@ class Operator:
             if balance != current_balance:
                 return balance
             time.sleep(5)
-        raise TimeoutError(f"Operator neon balance didn't change for {timeout} seconds")
+        raise TimeoutError(f"Operator trezoaneon balance didn't change for {timeout} seconds")

@@ -3,14 +3,14 @@ import random
 import allure
 import pytest
 import web3
-from solana.rpc.types import TokenAccountOpts, TxOpts
-from solana.transaction import Transaction
-from spl.token import instructions
-from spl.token.constants import TOKEN_PROGRAM_ID
+from trezoa.rpc.types import TokenAccountOpts, TxOpts
+from trezoa.transaction import Transaction
+from tpl.token import instructions
+from tpl.token.constants import TOKEN_PROGRAM_ID
 
 from integration.tests.basic.helpers.assert_message import ErrorMessage
 from integration.tests.basic.helpers.basic import BaseMixin
-from utils import metaplex
+from utils import trezoaplex
 from utils.consts import ZERO_ADDRESS
 from utils.helpers import gen_hash_of_block, wait_condition
 
@@ -50,15 +50,15 @@ class TestERC20wrapperContract(BaseMixin):
 
     def test_metaplex_data_mintable(self, erc20_spl_mintable):
         mint_key = erc20_spl_mintable.contract.functions.findMintAccount().call()
-        metaplex.wait_account_info(self.sol_client, mint_key)
-        metadata = metaplex.get_metadata(self.sol_client, mint_key)
+        trezoaplex.wait_account_info(self.sol_client, mint_key)
+        metadata = trezoaplex.get_metadata(self.sol_client, mint_key)
         assert metadata["data"]["name"] == erc20_spl_mintable.name
         assert metadata["data"]["symbol"] == erc20_spl_mintable.symbol
         assert metadata["is_mutable"] is False
 
     def test_metaplex_data(self, erc20_spl):
-        metaplex.wait_account_info(self.sol_client, erc20_spl.token_mint.pubkey)
-        metadata = metaplex.get_metadata(self.sol_client, erc20_spl.token_mint.pubkey)
+        trezoaplex.wait_account_info(self.sol_client, erc20_spl.token_mint.pubkey)
+        metadata = trezoaplex.get_metadata(self.sol_client, erc20_spl.token_mint.pubkey)
         assert metadata["data"]["name"] == erc20_spl.name
         assert metadata["data"]["symbol"] == erc20_spl.symbol
         assert metadata["is_mutable"] is True
@@ -619,7 +619,7 @@ class TestERC20wrapperContract(BaseMixin):
 
         assert (
                 int(token_balance_after) - int(token_balance_before) == amount
-        ), "Token balance for sol account is not correct"
+        ), "Token balance for trz account is not correct"
         assert (
                 contract_balance_before - contract_balance_after == amount
         ), "Contract balance is not correct"

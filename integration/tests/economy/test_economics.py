@@ -9,14 +9,14 @@ import pytest
 import rlp
 import solcx
 from _pytest.config import Config
-from solana.keypair import Keypair as SolanaAccount
-from solana.publickey import PublicKey
-from solana.rpc.core import RPCException
-from solana.rpc.types import Commitment, TxOpts
-from solana.transaction import Transaction
+from trezoa.keypair import Keypair as SolanaAccount
+from trezoa.publickey import PublicKey
+from trezoa.rpc.core import RPCException
+from trezoa.rpc.types import Commitment, TxOpts
+from trezoa.transaction import Transaction
 from solders.rpc.responses import GetTransactionResp
 from solders.signature import Signature
-from spl.token.instructions import (
+from tpl.token.instructions import (
     create_associated_token_account,
     get_associated_token_address,
 )
@@ -86,7 +86,7 @@ class TestEconomics(BaseTests):
     def assert_profit(self, sol_diff, neon_diff):
         sol_amount = sol_diff / LAMPORT_PER_SOL
         if neon_diff < 0:
-            raise AssertionError(f"NEON has negative difference {neon_diff}")
+            raise AssertionError(f"TREZOANEON has negative difference {neon_diff}")
         neon_amount = neon_diff
         sol_cost = Decimal(sol_amount, DECIMAL_CONTEXT) * Decimal(
             self.sol_price, DECIMAL_CONTEXT
@@ -95,7 +95,7 @@ class TestEconomics(BaseTests):
             self.neon_price, DECIMAL_CONTEXT
         )
 
-        msg = "Operator receive {:.9f} NEON ({:.2f} $) and spend {:.9f} SOL ({:.2f} $), profit - {:.9f}% ".format(
+        msg = "Operator receive {:.9f} TREZOANEON ({:.2f} $) and spend {:.9f} TRZ ({:.2f} $), profit - {:.9f}% ".format(
             neon_amount,
             neon_cost,
             sol_amount,
@@ -107,7 +107,7 @@ class TestEconomics(BaseTests):
 
     @allure.step("Get single transaction gas")
     def get_single_transaction_gas(self):
-        """One TX_COST to verify Solana signature plus another one TX_COST to pay to Governance"""
+        """One TX_COST to verify Trezoa signature plus another one TX_COST to pay to Governance"""
         return TX_COST * 2
 
     @allure.step("Check transaction used ALT")
@@ -147,7 +147,7 @@ class TestEconomics(BaseTests):
 
     @pytest.mark.only_stands
     def test_account_creation(self):
-        """Verify account creation spend SOL"""
+        """Verify account creation spend TRZ"""
         sol_balance_before = self.operator.get_solana_balance()
         neon_balance_before = self.operator.get_neon_balance()
         acc = self.web3_client.eth.account.create()
@@ -158,7 +158,7 @@ class TestEconomics(BaseTests):
         assert sol_balance_after == sol_balance_before
 
     def test_send_neon_to_unexist_account(self):
-        """Verify how many cost neon send to new user"""
+        """Verify how many cost trezoaneon send to new user"""
         sol_balance_before = self.operator.get_solana_balance()
         neon_balance_before = self.operator.get_neon_balance()
         acc2 = self.web3_client.create_account()
@@ -170,12 +170,12 @@ class TestEconomics(BaseTests):
         neon_balance_after = self.operator.get_neon_balance()
         sol_diff = sol_balance_before - sol_balance_after
 
-        assert sol_balance_before > sol_balance_after, "Operator SOL balance incorrect"
+        assert sol_balance_before > sol_balance_after, "Operator TRZ balance incorrect"
         self.assert_profit(sol_diff, neon_balance_after - neon_balance_before)
         self.get_gas_used_percent(receipt)
 
     def test_send_neon_to_exist_account(self):
-        """Verify how many cost neon send to use who was already initialized"""
+        """Verify how many cost trezoaneon send to use who was already initialized"""
         acc2 = self.web3_client.create_account()
         self.web3_client.send_neon(self.acc, acc2, 1)
 
@@ -360,7 +360,7 @@ class TestEconomics(BaseTests):
         neon_balance_before = self.operator.get_neon_balance()
 
         contract, contract_deploy_tx = self.web3_client.deploy_and_get_contract(
-            "EIPs/ERC20/ERC20.sol",
+            "EIPs/ERC20/ERC20.trz",
             "0.8.8",
             self.acc,
             constructor_args=["Test Token", "TT", 1000],
@@ -538,10 +538,10 @@ class TestEconomics(BaseTests):
 
         assert (
             sol_balance_before > sol_balance_before_increase > sol_balance_after
-        ), "SOL Balance not changed"
+        ), "TRZ Balance not changed"
         assert (
             neon_balance_after > neon_balance_before_increase > neon_balance_before
-        ), "NEON Balance incorrect"
+        ), "TREZOANEON Balance incorrect"
         self.assert_profit(
             sol_balance_before - sol_balance_after,
             neon_balance_after - neon_balance_before,
@@ -576,10 +576,10 @@ class TestEconomics(BaseTests):
 
         assert (
             sol_balance_before_increase == sol_balance_after
-        ), "SOL Balance not changed"
+        ), "TRZ Balance not changed"
         assert (
             neon_balance_after == neon_balance_before_increase
-        ), "NEON Balance incorrect"
+        ), "TREZOANEON Balance incorrect"
 
     def test_failed_tx_when_less_gas(self):
         """Don't get money from user if tx failed"""
@@ -631,10 +631,10 @@ class TestEconomics(BaseTests):
 
         assert (
             sol_balance_before > sol_balance_before_instruction > sol_balance_after
-        ), "SOL Balance not changed"
+        ), "TRZ Balance not changed"
         assert (
             neon_balance_after > neon_balance_before_instruction > neon_balance_before
-        ), "NEON Balance incorrect"
+        ), "TREZOANEON Balance incorrect"
         self.assert_profit(
             sol_balance_before_instruction - sol_balance_after,
             neon_balance_after - neon_balance_before_instruction,
@@ -667,10 +667,10 @@ class TestEconomics(BaseTests):
 
         assert (
             sol_balance_before_instruction > sol_balance_after
-        ), "SOL Balance not changed"
+        ), "TRZ Balance not changed"
         assert (
             neon_balance_after > neon_balance_before_instruction
-        ), "NEON Balance incorrect"
+        ), "TREZOANEON Balance incorrect"
 
         self.assert_profit(
             sol_balance_before_instruction - sol_balance_after,
@@ -703,10 +703,10 @@ class TestEconomics(BaseTests):
 
         assert (
             sol_balance_after == sol_balance_before_instruction
-        ), "SOL Balance changes"
+        ), "TRZ Balance changes"
         assert (
             neon_balance_after == neon_balance_before_instruction
-        ), "NEON Balance incorrect"
+        ), "TREZOANEON Balance incorrect"
 
     def test_contract_interact_more_steps_less_neon(self):
         """Deploy a contract with more 500000 bpf"""
@@ -735,10 +735,10 @@ class TestEconomics(BaseTests):
 
         assert (
             sol_balance_before_instruction == sol_balance_after
-        ), "SOL Balance changed"
+        ), "TRZ Balance changed"
         assert (
             neon_balance_after == neon_balance_before_instruction
-        ), "NEON Balance incorrect"
+        ), "TREZOANEON Balance incorrect"
 
     # @pytest.mark.xfail(reason="Unprofitable transaction, because we create account not in evm (will be fixed)")
     def test_tx_interact_more_1kb(self):
@@ -770,10 +770,10 @@ class TestEconomics(BaseTests):
 
         assert (
             sol_balance_before > sol_balance_before_instruction > sol_balance_after
-        ), "SOL Balance not changed"
+        ), "TRZ Balance not changed"
         assert (
             neon_balance_after > neon_balance_before_instruction > neon_balance_before
-        ), "NEON Balance incorrect"
+        ), "TREZOANEON Balance incorrect"
 
         self.assert_profit(
             sol_balance_before_instruction - sol_balance_after,
@@ -782,7 +782,7 @@ class TestEconomics(BaseTests):
         self.get_gas_used_percent(instruction_receipt)
 
     def test_tx_interact_more_1kb_less_neon(self):
-        """Send to contract a big text (tx more than 1 kb) when less neon"""
+        """Send to contract a big text (tx more than 1 kb) when less trezoaneon"""
         contract, contract_deploy_tx = self.web3_client.deploy_and_get_contract(
             "common/Counter", "0.8.10", account=self.acc
         )
@@ -810,10 +810,10 @@ class TestEconomics(BaseTests):
 
         assert (
             sol_balance_before_instruction == sol_balance_after
-        ), "SOL Balance changed"
+        ), "TRZ Balance changed"
         assert (
             neon_balance_after == neon_balance_before_instruction
-        ), "NEON Balance incorrect"
+        ), "TREZOANEON Balance incorrect"
 
     def test_tx_interact_more_1kb_less_gas(self):
         """Send to contract a big text (tx more than 1 kb)"""
@@ -838,8 +838,8 @@ class TestEconomics(BaseTests):
         sol_balance_after = self.operator.get_solana_balance()
         neon_balance_after = self.operator.get_neon_balance()
 
-        assert sol_balance_before == sol_balance_after, "SOL Balance changed"
-        assert neon_balance_after == neon_balance_before, "NEON Balance incorrect"
+        assert sol_balance_before == sol_balance_after, "TRZ Balance changed"
+        assert neon_balance_after == neon_balance_before, "TREZOANEON Balance incorrect"
 
     def test_deploy_contract_more_1kb(self):
         sol_balance_before = self.operator.get_solana_balance()
@@ -917,8 +917,8 @@ class TestEconomics(BaseTests):
         sol_balance_after = self.operator.get_solana_balance()
         neon_balance_after = self.operator.get_neon_balance()
 
-        assert sol_balance_before > sol_balance_after, "SOL Balance not changed"
-        assert neon_balance_after > neon_balance_before, "NEON Balance incorrect"
+        assert sol_balance_before > sol_balance_after, "TRZ Balance not changed"
+        assert neon_balance_after > neon_balance_before, "TREZOANEON Balance incorrect"
         self.assert_profit(
             sol_balance_before - sol_balance_after,
             neon_balance_after - neon_balance_before,

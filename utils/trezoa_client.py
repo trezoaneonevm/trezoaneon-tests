@@ -1,22 +1,22 @@
 import time
 import typing as tp
 
-import solana.rpc.api
-import spl.token.client
-from solana.keypair import Keypair
-from solana.publickey import PublicKey
-from solana.rpc.commitment import Commitment, Finalized
-from solana.rpc.types import TxOpts
-from solana.system_program import TransferParams, transfer
-from solana.transaction import Transaction
+import trezoa.rpc.api
+import tpl.token.client
+from trezoa.keypair import Keypair
+from trezoa.publickey import PublicKey
+from trezoa.rpc.commitment import Commitment, Finalized
+from trezoa.rpc.types import TxOpts
+from trezoa.system_program import TransferParams, transfer
+from trezoa.transaction import Transaction
 from solders.rpc.errors import InternalErrorMessage
 from solders.rpc.responses import RequestAirdropResp
 
 from utils.helpers import wait_condition
-from spl.token.constants import TOKEN_PROGRAM_ID
+from tpl.token.constants import TOKEN_PROGRAM_ID
 
 
-class SolanaClient(solana.rpc.api.Client):
+class SolanaClient(trezoa.rpc.api.Client):
     def __init__(self, endpoint, account_seed_version="\3"):
         super().__init__(endpoint=endpoint, timeout=60)
         self.account_seed_version = (
@@ -38,11 +38,11 @@ class SolanaClient(solana.rpc.api.Client):
             )
             if isinstance(airdrop_resp, InternalErrorMessage):
                 time.sleep(10)
-                print(f"Get error from solana airdrop: {airdrop_resp}")
+                print(f"Get error from trezoa airdrop: {airdrop_resp}")
             else:
                 break
         else:
-            raise AssertionError(f"Can't get airdrop from solana: {airdrop_resp}")
+            raise AssertionError(f"Can't get airdrop from trezoa: {airdrop_resp}")
         wait_condition(
             lambda: self.get_balance(pubkey).value >= lamports, timeout_sec=30
         )
@@ -92,7 +92,7 @@ class SolanaClient(solana.rpc.api.Client):
         )[0]
 
     def create_spl(self, owner: Keypair, decimals: int = 9):
-        token_mint = spl.token.client.Token.create_mint(
+        token_mint = tpl.token.client.Token.create_mint(
             conn=self,
             payer=owner,
             mint_authority=owner.public_key,

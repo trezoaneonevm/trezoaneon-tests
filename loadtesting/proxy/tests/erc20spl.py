@@ -3,7 +3,7 @@ import random
 import string
 
 from locust import User, events, tag, task
-from solana.keypair import Keypair
+from trezoa.keypair import Keypair
 
 from loadtesting.proxy.common.base import NeonProxyTasksSet
 from utils.erc20wrapper import ERC20Wrapper
@@ -51,7 +51,7 @@ class ERC20SPLTasksSet(NeonProxyTasksSet):
     def on_start(self) -> None:
         super().on_start()
         super().setup()
-        self.log = logging.getLogger("neon-consumer[%s]" % self.account.address[-8:])
+        self.log = logging.getLogger("trezoaneon-consumer[%s]" % self.account.address[-8:])
         contract = self.user.environment.erc20_one["contract"]
         contract.web3_client = self.web3_client
         contract.transfer(self.user.environment.erc20_one["user"], self.account, 1000)

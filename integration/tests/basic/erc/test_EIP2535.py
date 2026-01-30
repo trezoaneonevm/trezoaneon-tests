@@ -17,7 +17,7 @@ class TestDiamond(BaseMixin):
     @pytest.fixture(scope="class")
     def diamond_init(self, web3_client, class_account):
         contract, _ = web3_client.deploy_and_get_contract(
-            "EIPs/EIP2535/upgradeInitializers/DiamondInit.sol",
+            "EIPs/EIP2535/upgradeInitializers/DiamondInit.trz",
             "0.8.10",
             class_account,
             contract_name="DiamondInit",
@@ -48,7 +48,7 @@ class TestDiamond(BaseMixin):
     @pytest.fixture(scope="class")
     def diamond_loupe_facet(self, web3_client, class_account):
         contract, _ = web3_client.deploy_and_get_contract(
-            "EIPs/EIP2535/facets/DiamondLoupeFacet.sol",
+            "EIPs/EIP2535/facets/DiamondLoupeFacet.trz",
             "0.8.10",
             class_account,
             contract_name="DiamondLoupeFacet",

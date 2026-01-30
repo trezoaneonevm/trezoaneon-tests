@@ -1,20 +1,20 @@
 # Quick reference
 
-* **Maintained by:**: The [Neon Labs company](https://neon-labs.org/)
+* **Maintained by:**: The [Trezoaneon Labs company](https://trezoaneon-labs.org/)
 * **Where to get help**: [Dicscord channel](https://discord.com/channels/839825320639332362), [Twitter](https://twitter.com/neonevm), [GitHub](https://github.com/neonevm)
 
 # Supported tags and respective `Dockerfile` links
 
-* [develop](https://github.com/neonevm/neon-tests/blob/develop/deploy/oz/DOCKERHUB.md)
+* [develop](https://github.com/neonevm/trezoaneon-tests/blob/develop/deploy/oz/DOCKERHUB.md)
 
 # Quick reference
-* **Where to file issues**: https://github.com/neonevm/neon-compatibility/issues
+* **Where to file issues**: https://github.com/neonevm/trezoaneon-compatibility/issues
 * **Supported architectures**: ([more info](https://github.com/docker-library/official-images#architectures-other-than-amd64)) [`amd64`](https://hub.docker.com/r/amd64/node/), [`arm32v6`](https://hub.docker.com/r/arm32v6/node/), [`arm32v7`](https://hub.docker.com/r/arm32v7/node/), [`arm64v8`](https://hub.docker.com/r/arm64v8/node/), [`ppc64le`](https://hub.docker.com/r/ppc64le/node/), [`s390x`](https://hub.docker.com/r/s390x/node/)
 * **Published image artifact details**: 
-* **Image updates**: [official image repo's `full_test_suite` label](https://github.com/neonevm/neon-tests/labels/full_test_suite)
-## What is Neon Full Test Suite?
+* **Image updates**: [official image repo's `full_test_suite` label](https://github.com/neonevm/trezoaneon-tests/labels/full_test_suite)
+## What is Trezoaneon Full Test Suite?
 
-Neon Full Test Suite contains and run a big variety of different tests to check if all the tests are passed successfully. Currently it checks if the actual count is greater than predefined threshold.
+Trezoaneon Full Test Suite contains and run a big variety of different tests to check if all the tests are passed successfully. Currently it checks if the actual count is greater than predefined threshold.
 
 ### Example output
 ```
@@ -43,12 +43,12 @@ This reference present two `.env` configurations: for night stand and for local 
 
 ```ini
 NETWORK_NAME=local
-PROXY_URL=http://proxy:9090/solana
+PROXY_URL=http://proxy:9090/trezoa
 NETWORK_ID=111
 REQUEST_AMOUNT=20000
 FAUCET_URL=http://faucet:3333/request_neon
 USE_FAUCET=true
-SOLANA_URL=http://solana:8899
+SOLANA_URL=http://trezoa:8899
 USERS_NUMBER=15
 JOBS_NUMBER=8
 ```
@@ -89,7 +89,7 @@ networks:
 
 License
 
-View license information for [Full Test Suite](https://github.com/neonevm/neon-tests/blob/develop/LICENSE) in [neonevm/neon-tests](https://github.com/neonevm/neon-tests) project.
+View license information for [Full Test Suite](https://github.com/neonevm/trezoaneon-tests/blob/develop/LICENSE) in [neonevm/trezoaneon-tests](https://github.com/neonevm/trezoaneon-tests) project.
 
 As with all Docker images, these likely also contain other software which may be under other licenses (such as Bash, etc from the base distribution, along with any direct or indirect dependencies of the primary software being contained).
 

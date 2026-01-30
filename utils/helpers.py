@@ -22,8 +22,8 @@ def get_contract_interface(
     contract_name: tp.Optional[str] = None,
     import_remapping: tp.Optional[dict] = None,
 ):
-    if not contract.endswith(".sol"):
-        contract += ".sol"
+    if not contract.endswith(".trz"):
+        contract += ".trz"
     if contract_name is None:
         if "/" in contract:
             contract_name = contract.rsplit("/", 1)[1].rsplit(".", 1)[0]

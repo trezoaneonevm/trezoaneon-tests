@@ -130,7 +130,7 @@ class EthGetStorageAtPreparationStage(head.NeonTasksSet):
         self.log.info(f"no `storage` contracts found, data store canceled.")
 
 
-@tag("neon")
+@tag("trezoaneon")
 @tag("transfer")
 class NeonTransferPreparationStage(head.NeonTasksSet):
     def get_account(self):
@@ -149,7 +149,7 @@ class NeonTransferPreparationStage(head.NeonTasksSet):
             "recipient_balance_before": f"{recipient_balance_before}",
             "recipient_balance_after": f"{recipient_balance_after}",
             "amount": 1,
-            "type": "neon",
+            "type": "trezoaneon",
         }
         return tx, info
 

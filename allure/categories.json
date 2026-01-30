@@ -36,8 +36,8 @@
     "messageRegex": ".*instruction modified data of a read-only account.*"
   },
   {
-    "name": "neon-cli error",
-    "messageRegex": ".*'neon-cli'.* returned non-zero exit status 1."
+    "name": "trezoaneon-cli error",
+    "messageRegex": ".*'trezoaneon-cli'.* returned non-zero exit status 1."
   },
   {
     "name": "Transaction exited with an error",

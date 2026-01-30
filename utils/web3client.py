@@ -306,7 +306,7 @@ class NeonChainWeb3Client(Web3Client):
 
 class SolChainWeb3Client(Web3Client):
     def __init__(self, proxy_url: str):
-        super().__init__(f"{proxy_url}/sol")
+        super().__init__(f"{proxy_url}/trz")
 
     def create_account_with_balance(self):
         pass

@@ -6,8 +6,8 @@ from construct import (
     Subconstruct, Enum
 )
 
-from solana.publickey import PublicKey
-from solana.transaction import AccountMeta, TransactionInstruction
+from trezoa.publickey import PublicKey
+from trezoa.transaction import AccountMeta, TransactionInstruction
 
 import enum
 import base64

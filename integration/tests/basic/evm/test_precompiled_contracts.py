@@ -168,7 +168,7 @@ class TestPrecompiledContracts(BaseMixin):
             if pytestconfig.getoption("--network") not in ["devnet", "night-stand"]:
                 assert self.get_balance_from_wei(address) - balance_before == amount
         else:
-            # solana limits
+            # trezoa limits
             try:
                 resp = self.web3_client.send_transaction(
                     self.sender_account, instruction_tx

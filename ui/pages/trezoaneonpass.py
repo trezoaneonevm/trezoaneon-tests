@@ -77,7 +77,7 @@ class NeonPassPage(BasePage):
 
     @allure.step("Switch platform source to {platform}")
     def switch_platform_source(self, platform: str) -> None:
-        """Change transfer source platform (Neon/Solana)"""
+        """Change transfer source platform (Trezoaneon/Trezoa)"""
         selector = f"//app-wallet-button[@label='From']//*[text()='{platform}']"  # desired platform
 
         if not self.page.query_selector(selector):  # if it's not already set -> switch
@@ -135,10 +135,10 @@ class NeonPassPage(BasePage):
 
     @allure.step("Set transaction fee for platform {platform}, token {token_name} and fee type {fee_type}")
     def set_transaction_fee(self, platform: str, token_name: str, fee_type: str) -> None:
-        """Set Neon transaction fee type"""
-        if platform != Platform.solana or token_name != Tokens.neon.name:
+        """Set Trezoaneon transaction fee type"""
+        if platform != Platform.trezoa or token_name != Tokens.trezoaneon.name:
             return
-        selector = f"//app-neon-transaction-fee//*[contains(text(),'{fee_type}')]/parent::*"
+        selector = f"//app-trezoaneon-transaction-fee//*[contains(text(),'{fee_type}')]/parent::*"
         components.Button(self.page, selector=selector).click()
         expect(self.page.locator(selector + "[contains(@class, 'selected')]")).to_be_visible()
 
@@ -158,8 +158,8 @@ class NeonPassPage(BasePage):
 
         confirm_page = confirm_page_info.value
 
-        if platform == Platform.solana:
-            if token in [libs.Tokens.sol]:
+        if platform == Platform.trezoa:
+            if token in [libs.Tokens.trz]:
                 try:
                     with self.page.context.expect_page(timeout=timeout) as confirm_page_info:
                         self._handle_pt_withdraw_confirm(confirm_page)
@@ -168,7 +168,7 @@ class NeonPassPage(BasePage):
                 confirm_page = confirm_page_info.value
             self._handle_pt_withdraw_confirm(confirm_page)
 
-        if platform == Platform.neon:
+        if platform == Platform.trezoaneon:
             if token in [libs.Tokens.wsol, libs.Tokens.usdt, libs.Tokens.usdc]:
                 try:
                     with self.page.context.expect_page(timeout=timeout) as confirm_page_info:

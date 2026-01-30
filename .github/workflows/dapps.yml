@@ -42,7 +42,7 @@ env:
   AWS_ACCESS_KEY_ID: ${{ secrets.DAPPS_AWS_ACCESS_KEY_ID }}
   AWS_SECRET_ACCESS_KEY: ${{ secrets.DAPPS_AWS_SECRET_ACCESS_KEY }}
   AWS_REGION: us-east-2
-  AWS_S3_BUCKET: neon-tests-dapps
+  AWS_S3_BUCKET: trezoaneon-tests-dapps
   BUILD_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
   ALL_DAPPS: "aave,curve,uniswap-v2,uniswap-v3,saddle,yearn,robonomics,compound,curve-factory"
 jobs:
@@ -122,7 +122,7 @@ jobs:
             proxy_url=`python ./clickfile.py infra print-network-param -n '${{steps.stand.outputs.network}}' -p 'proxy_url'`
             solana_url=`python ./clickfile.py infra print-network-param -n '${{steps.stand.outputs.network}}' -p 'solana_url'`
             faucet_url=`python ./clickfile.py infra print-network-param -n '${{steps.stand.outputs.network}}' -p 'faucet_url'`
-            network_id=`python ./clickfile.py infra print-network-param -n '${{steps.stand.outputs.network}}' -p 'network_ids.neon'`
+            network_id=`python ./clickfile.py infra print-network-param -n '${{steps.stand.outputs.network}}' -p 'network_ids.trezoaneon'`
           fi;
           
           if [[ "${{steps.stand.outputs.network}}" == "devnet" ]]; then
@@ -248,7 +248,7 @@ jobs:
           path: uniswap-v3-report.json
 
   saddle:
-    runs-on: neon-hosted
+    runs-on: trezoaneon-hosted
     if: contains( needs.prepare.outputs.dapps, 'saddle')
     needs:
       - prepare
@@ -370,11 +370,11 @@ jobs:
           docker run -i -d --name curve-${{ github.run_id }} ${{ env.IMAGE }} /bin/bash
           test -t 1 && USE_TTY="-t"
           docker exec -i ${USE_TTY} curve-${{ github.run_id }} \
-              brownie networks add live neon host="${{ env.PROXY_URL }}" chainid=${{env.NETWORK_ID}}  explorer=https://neonscan.org timeout=60
+              brownie networks add live trezoaneon host="${{ env.PROXY_URL }}" chainid=${{env.NETWORK_ID}}  explorer=https://neonscan.org timeout=60
           docker exec -i ${USE_TTY} -e ACCOUNTS=${{ env.ACCOUNTS }} curve-${{ github.run_id }} \
             bash -c " \
               brownie test \
-              -vvvv --network neon"
+              -vvvv --network trezoaneon"
           docker cp curve-${{ github.run_id }}:/app/curve-report.json curve-report.json
           docker rm -f curve-${{ github.run_id }}
       - name: Save report
@@ -444,11 +444,11 @@ jobs:
           docker run -i -d --name compound-${{ github.run_id }} ${{ env.IMAGE }} /bin/bash
           test -t 1 && USE_TTY="-t"
           docker exec -i ${USE_TTY} compound-${{ github.run_id }} \
-              brownie networks add live neon host="${{ env.PROXY_URL }}" chainid=${{env.NETWORK_ID}} timeout=60
+              brownie networks add live trezoaneon host="${{ env.PROXY_URL }}" chainid=${{env.NETWORK_ID}} timeout=60
           docker exec -i ${USE_TTY} -e ACCOUNTS=${{ env.ACCOUNTS }} compound-${{ github.run_id }} \
             bash -c " \
               brownie test \
-              -vvvv --network neon"
+              -vvvv --network trezoaneon"
           docker cp compound-${{ github.run_id }}:/app/compound-report.json compound-report.json
           docker rm -f compound-${{ github.run_id }}
       - name: Save report
@@ -458,7 +458,7 @@ jobs:
           path: compound-report.json
 
   robonomics:
-    runs-on: neon-hosted
+    runs-on: trezoaneon-hosted
     if: contains( needs.prepare.outputs.dapps, 'robonomics')
     needs:
       - prepare
@@ -503,7 +503,7 @@ jobs:
           path: robonomics-report.json
   yearn:
     if: contains( needs.prepare.outputs.dapps, 'yearn')
-    runs-on: neon-hosted
+    runs-on: trezoaneon-hosted
     needs:
       - prepare
     env:
@@ -534,12 +534,12 @@ jobs:
           docker pull ${{ env.IMAGE }}
           docker run -i -d --name yearn-${{ github.run_id }} ${{ env.IMAGE }} /bin/bash
           docker exec -i -e ACCOUNTS=${{ env.ACCOUNTS }} yearn-${{ github.run_id }} \
-              brownie networks add live neon host="${{ env.PROXY_URL }}" chainid=${{env.NETWORK_ID}} timeout=60
+              brownie networks add live trezoaneon host="${{ env.PROXY_URL }}" chainid=${{env.NETWORK_ID}} timeout=60
           docker exec -i -e ACCOUNTS=${{ env.ACCOUNTS }} yearn-${{ github.run_id }} \
             bash -c " \
               brownie test \
                 tests/functional -m ci \
-              -vvvv --network neon"
+              -vvvv --network trezoaneon"
           docker cp yearn-${{ github.run_id }}:/app/report.json yearn-report.json
           docker rm -f yearn-${{ github.run_id }}
 

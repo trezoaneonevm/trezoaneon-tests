@@ -7,8 +7,8 @@ tokens
 
 | Test case                                                                     | Description                                                                 | XFailed |
 |-------------------------------------------------------------------------------|-----------------------------------------------------------------------------|---------|
-| TestERC20wrapperContract::test_metaplex_data_mintable                         | Get metaplex data from mintable contract                                    |         |
-| TestERC20wrapperContract::test_metaplex_data                                  | Get metaplex data from contract                                             |         |
+| TestERC20wrapperContract::test_metaplex_data_mintable                         | Get trezoaplex data from mintable contract                                    |         |
+| TestERC20wrapperContract::test_metaplex_data                                  | Get trezoaplex data from contract                                             |         |
 | TestERC20wrapperContract::test_balanceOf                                      | Get user balance                                                            |         |
 | TestERC20wrapperContract::test_balanceOf_with_incorrect_address               | Get balance from incorrect address                                          |         |
 | TestERC20wrapperContract::test_mint_to_self                                   | Verify mint to sender                                                       |         |

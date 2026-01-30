@@ -19,7 +19,7 @@ class NeonTasksSet(NeonProxyTasksSet):
         super().on_start()
         super().setup()
         self.log = logging.getLogger(
-            "neon-consumer[%s]" % self.account.address[-8:])
+            "trezoaneon-consumer[%s]" % self.account.address[-8:])
         self.nonce = self.web3_client.get_nonce(self.account)
         self.recipient = self.get_account()
     
@@ -44,7 +44,7 @@ class NeonTasksSet(NeonProxyTasksSet):
         self.nonce = self.web3_client.get_nonce(self.account)
         self.recipient = self.get_account()
         self.log.info(
-            f"Send `neon` from {str(self.account.address)[-8:]} to {str(self.recipient.address)[-8:]}. nonce {self.nonce}"
+            f"Send `trezoaneon` from {str(self.account.address)[-8:]} to {str(self.recipient.address)[-8:]}. nonce {self.nonce}"
         )
 
         tx = self.web3_client.send_neon(

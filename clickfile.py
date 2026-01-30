@@ -66,7 +66,7 @@ EXTENSIONS_USER_DATA_PATH = "ui/extensions/chrome"
 HOME_DIR = pathlib.Path(__file__).absolute().parent
 
 OZ_BALANCES = "./compatibility/results/oz_balance.json"
-NEON_EVM_GITHUB_URL = f"https://api.github.com/repos/neonevm/neon-evm"
+NEON_EVM_GITHUB_URL = f"https://api.github.com/repos/neonevm/trezoaneon-evm"
 
 network_manager = NetworkManager()
 
@@ -123,8 +123,8 @@ def check_profitability(func: tp.Callable) -> tp.Callable:
         def get_tokens_balances(operator: Operator) -> tp.Dict:
             """Return tokens balances"""
             return dict(
-                neon=operator.get_neon_balance(),
-                sol=operator.get_solana_balance() / 1_000_000_000,
+                trezoaneon=operator.get_neon_balance(),
+                trz=operator.get_solana_balance() / 1_000_000_000,
             )
 
         def float_2_str(d):
@@ -149,8 +149,8 @@ def check_profitability(func: tp.Callable) -> tp.Callable:
                 pass
             after = get_tokens_balances(op)
             profitability = dict(
-                neon=round(float(after["neon"] - pre["neon"]) * 0.25, 2),
-                sol=round((float(pre["sol"] - after["sol"])) * get_sol_price(), 2),
+                trezoaneon=round(float(after["trezoaneon"] - pre["trezoaneon"]) * 0.25, 2),
+                trz=round((float(pre["trz"] - after["trz"])) * get_sol_price(), 2),
             )
             path = pathlib.Path(OZ_BALANCES)
             path.absolute().parent.mkdir(parents=True, exist_ok=True)
@@ -195,7 +195,7 @@ def run_openzeppelin_tests(network, jobs=8, amount=20000, users=8):
         env = os.environ.copy()
         env["PRIVATE_KEYS"] = ",".join(keys)
         env["NETWORK_ID"] = str(
-            network_manager.get_network_param(network, "network_ids.neon")
+            network_manager.get_network_param(network, "network_ids.trezoaneon")
         )
         env["PROXY_URL"] = network_manager.get_network_param(network, "proxy_url")
 
@@ -296,16 +296,16 @@ def print_oz_balances():
     report = tabulate.tabulate(
         [
             [
-                "NEON",
-                balances["pre"]["neon"],
-                balances["after"]["neon"],
-                balances["profitability"]["neon"],
+                "TREZOANEON",
+                balances["pre"]["trezoaneon"],
+                balances["after"]["trezoaneon"],
+                balances["profitability"]["trezoaneon"],
             ],
             [
-                "SOL",
-                balances["pre"]["sol"],
-                balances["after"]["sol"],
-                balances["profitability"]["sol"],
+                "TRZ",
+                balances["pre"]["trz"],
+                balances["after"]["trz"],
+                balances["profitability"]["trz"],
             ],
         ],
         headers=["token", "on start balance", "os stop balance", "P/L (USD)"],
@@ -334,7 +334,7 @@ def generate_allure_environment(network_name: str):
     network = network_manager.networks[network_name]
     env = os.environ.copy()
 
-    env["NETWORK_ID"] = str(network["network_ids"]["neon"])
+    env["NETWORK_ID"] = str(network["network_ids"]["trezoaneon"])
     env["PROXY_URL"] = network["proxy_url"]
     return env
 
@@ -382,7 +382,7 @@ def cli():
     pass
 
 
-@cli.command(help="Install neon-tests dependencies")
+@cli.command(help="Install trezoaneon-tests dependencies")
 @click.option(
     "-d",
     "--dep",
@@ -428,7 +428,7 @@ def get_evm_pinned_version(branch):
     return tag
 
 
-@cli.command(help="Download test contracts from neon-evm repo")
+@cli.command(help="Download test contracts from trezoaneon-evm repo")
 @click.option(
     "--branch",
     default="develop",
@@ -437,11 +437,11 @@ def get_evm_pinned_version(branch):
 )
 def update_contracts(branch):
     neon_evm_branch = get_evm_pinned_version(branch)
-    click.echo(f"Contracts would be downloaded from {neon_evm_branch} neon-evm branch")
+    click.echo(f"Contracts would be downloaded from {neon_evm_branch} trezoaneon-evm branch")
     contract_path = pathlib.Path.cwd() / "contracts" / "external"
     pathlib.Path(contract_path).mkdir(parents=True, exist_ok=True)
 
-    click.echo(f"Check contract availability in neon-evm repo")
+    click.echo(f"Check contract availability in trezoaneon-evm repo")
     response = requests.get(
         f"{NEON_EVM_GITHUB_URL}/contents/solidity?ref={neon_evm_branch}"
     )
@@ -452,7 +452,7 @@ def update_contracts(branch):
         )
         if response.status_code != 200:
             raise click.ClickException(
-                f"Can't get contracts from neon-evm repo: {response.text}"
+                f"Can't get contracts from trezoaneon-evm repo: {response.text}"
             )
 
     for item in response.json():
@@ -648,7 +648,7 @@ def locust(ctx):
     """Commands for load test manipulation."""
 
 
-@locust.command("run", help="Run `neon` pipeline performance test")
+@locust.command("run", help="Run `trezoaneon` pipeline performance test")
 @locust_credentials
 @locust_host
 @locust_users
@@ -665,15 +665,15 @@ def locust(ctx):
     show_default=True,
 )
 @click.option(
-    "--neon-rpc",
+    "--trezoaneon-rpc",
     type=str,
-    help="NEON RPC entry point.",
+    help="TREZOANEON RPC entry point.",
     show_default=True,
 )
 def run(
     credentials, host, users, spawn_rate, run_time, tag, web_ui, locustfile, neon_rpc
 ):
-    """Run `Neon` pipeline performance test
+    """Run `Trezoaneon` pipeline performance test
 
     path it's sub-folder and file name  `loadtesting/locustfile.py`.
     """
@@ -691,7 +691,7 @@ def run(
     if run_time:
         command += f" --run-time={run_time}"
     if neon_rpc and locustfile == "tracerapi":
-        command += f" --neon-rpc={neon_rpc}"
+        command += f" --trezoaneon-rpc={neon_rpc}"
     if tag:
         command += f" --tags {' '.join(tag)}"
     if not web_ui:
@@ -790,7 +790,7 @@ def upload_allure_report(name: str, network: str, source: str = "./allure-report
     build_id = os.environ.get("GITHUB_RUN_NUMBER")
     path = pathlib.Path(name) / network / branch
     cloud.upload(source, path / build_id)
-    report_url = f"http://neon-test-allure.s3-website.eu-central-1.amazonaws.com/{path / build_id}"
+    report_url = f"http://trezoaneon-test-allure.s3-website.eu-central-1.amazonaws.com/{path / build_id}"
     with open("/tmp/index.html", "w") as f:
         f.write(
             f"""<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; URL={report_url}">
@@ -840,7 +840,7 @@ def send_notification(url, build_url, traceback, network):
         raise RuntimeError(f"Notification is not sent. Error: {response.text}")
 
 
-@cli.command(name="get-balances", help="Get operator balances in NEON and SOL")
+@cli.command(name="get-balances", help="Get operator balances in TREZOANEON and TRZ")
 @click.option(
     "-n", "--network", default="night-stand", type=str, help="In which stand run tests"
 )
@@ -857,8 +857,8 @@ def get_operator_balances(network: str):
     sol_balance = operator.get_solana_balance()
     print(
         f'Operator balances ({len(net["operator_keys"])}):\n'
-        f"NEON: {neon_balance}\n"
-        f"SOL: {sol_balance / 1_000_000_000}"
+        f"TREZOANEON: {neon_balance}\n"
+        f"TRZ: {sol_balance / 1_000_000_000}"
     )
 
 

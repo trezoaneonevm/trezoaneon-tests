@@ -6,7 +6,7 @@ Python 3.6 or later, if you dont already have it.
 
 ```bash
 
-1. cd /Users/user_name/NeonLabs/neon-tests/ 
+1. cd /Users/user_name/NeonLabs/trezoaneon-tests/ 
    pip install -U locust==2.8.3 
    or 
    pip install -U -r ./deploy/requirements/click.txt -r ./deploy/requirements/prod.txt
@@ -22,10 +22,10 @@ Python 3.6 or later, if you dont already have it.
 Test configuration via environment variables settings:
 
 - `NEON_TRACING_URL`
-  Endpoint to Neon-RPC. Neon-RPC is a single RPC entrypoint to Neon-EVM (specified for tracing tests). 
-  The function of this service is so route requests between Tracer API and Neon Proxy services. 
+  Endpoint to Trezoaneon-RPC. Trezoaneon-RPC is a single RPC entrypoint to Trezoaneon-EVM (specified for tracing tests). 
+  The function of this service is so route requests between Tracer API and Trezoaneon Proxy services. 
   Used only in tracer API cases.
--  `SAVE_TRANSACTIONS` Save all neon transactions and their solana transactions to "transactions-{id}.json" files
+-  `SAVE_TRANSACTIONS` Save all trezoaneon transactions and their trezoa transactions to "transactions-{id}.json" files
 
 
 ## Running the test and analyzing the results in the console without using the web interface 
@@ -55,13 +55,13 @@ Options:
 
 Commands:
   prepare  Run preparation stage for `tracer api` performance test
-  run      Run `neon` pipeline performance test
+  run      Run `trezoaneon` pipeline performance test
 ```
 
 ```bash
 Usage: ./clickfile.py locust [OPTIONS]
 
-  Run `neon` pipeline performance test
+  Run `trezoaneon` pipeline performance test
 
 Options:
   -f, --locustfile TEXT           Python module to import. It is sub-folder and
@@ -136,7 +136,7 @@ for more options use --help
 
  Name                                   # reqs      # fails  |     Avg     Min     Max  Median  |   req/s failures/s
 ---------------------------------------------------------------------------------------------------------------------
- `send neon`                                 1     0(0.00%)  |    1596    1596    1596    1596  |    0.00    0.00
+ `send trezoaneon`                                 1     0(0.00%)  |    1596    1596    1596    1596  |    0.00    0.00
 ---------------------------------------------------------------------------------------------------------------------
  Aggregated                                  1     0(0.00%)  |    1596    1596    1596    1596  |    0.00    0.00
 

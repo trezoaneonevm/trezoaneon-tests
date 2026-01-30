@@ -38,9 +38,9 @@ jobs:
     runs-on: ubuntu-20.04
     steps:
       - uses: actions/checkout@v3
-      - name: "Dockerize neon tests"
+      - name: "Dockerize trezoaneon tests"
         id: requirements
-        uses: ./.github/actions/dockerize-neon-tests
+        uses: ./.github/actions/dockerize-trezoaneon-tests
         with:
           image_tag: ${{ github.sha }}
           docker_username: ${{ secrets.DOCKER_USERNAME }}

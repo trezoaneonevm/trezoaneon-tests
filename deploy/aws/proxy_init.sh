@@ -32,7 +32,7 @@ cat > docker-compose-test.override.yml <<EOF
 version: "3"
 
 services:
-  solana:
+  trezoa:
     healthcheck:
       test: [ CMD-SHELL, "/echo done" ]
     entrypoint: "/usr/bin/sleep 10000"
@@ -51,14 +51,14 @@ EOF
 
 
 # Get list of services
-SERVICES=$(docker-compose -f docker-compose-test.yml config --services | grep -vP "solana|airdropper|prometheus")
+SERVICES=$(docker-compose -f docker-compose-test.yml config --services | grep -vP "trezoa|airdropper|prometheus")
 
 
 # Pull latest versions
 docker-compose -f docker-compose-test.yml -f docker-compose-test.override.yml pull $SERVICES
 
 
-# Check if Solana is available, max attepts is 100(each for 2 seconds)
+# Check if Trezoa is available, max attepts is 100(each for 2 seconds)
 CHECK_COMMAND=`curl $SOLANA_URL -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1, "method":"getHealth"}'`
 MAX_COUNT=100
 CURRENT_ATTEMPT=1
@@ -77,4 +77,4 @@ docker-compose -f docker-compose-test.yml -f docker-compose-test.override.yml up
 
 
 # Remove unused
-docker rm -f solana
+docker rm -f trezoa

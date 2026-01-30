@@ -15,7 +15,7 @@ CHAINLINK_URI = "https://min-api.cryptocompare.com/"
 class TestChainlink(BaseTests):
     @pytest.mark.only_devnet
     def test_deploy_contract_chainlink_network(self):
-        """Deploy chainlink contract, then get the latest price for SOL/USD"""
+        """Deploy chainlink contract, then get the latest price for TRZ/USD"""
         contract, _ = self.web3_client.deploy_and_get_contract(
             contract="./chainlink/ChainlinkOracle",
             version="0.8.15",
@@ -28,17 +28,17 @@ class TestChainlink(BaseTests):
         latest_round_data = contract.functions.latestRoundData().call()
 
         assert version == 2
-        assert description == "SOL / USD"
+        assert description == "TRZ / USD"
         assert decimals == 8
 
-        latest_price = latest_price_feeds("SOL", "USD")
+        latest_price = latest_price_feeds("TRZ", "USD")
         assert math.isclose(
             abs(latest_price - latest_round_data[1] * 1e-8), 0.0, rel_tol=1
         )
 
     @pytest.mark.only_devnet
     def test_deploy_contract_chainlink_network_get_price(self):
-        """Call latest price for SOL/USD from another contract"""
+        """Call latest price for TRZ/USD from another contract"""
         _, contract_deploy_tx = self.web3_client.deploy_and_get_contract(
             contract="./chainlink/ChainlinkOracle",
             version="0.8.15",
@@ -56,10 +56,10 @@ class TestChainlink(BaseTests):
         latest_data = contract.functions.getLatestData(address).call()
 
         assert version == 2
-        assert description == "SOL / USD"
+        assert description == "TRZ / USD"
         assert decimals == 8
 
-        latest_price = latest_price_feeds("SOL", "USD")
+        latest_price = latest_price_feeds("TRZ", "USD")
         assert math.isclose(abs(latest_price - latest_data[1] * 1e-8), 0.0, rel_tol=1)
 
 

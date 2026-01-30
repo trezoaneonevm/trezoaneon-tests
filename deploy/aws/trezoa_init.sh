@@ -10,23 +10,23 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docke
 sudo apt-get update
 
 
-# Tune instance for Solana requirements(must be applied before start services)
-sudo bash -c "cat >/etc/sysctl.d/20-solana-udp-buffers.conf<<EOF
+# Tune instance for Trezoa requirements(must be applied before start services)
+sudo bash -c "cat >/etc/sysctl.d/20-trezoa-udp-buffers.conf<<EOF
 # Increase UDP buffer size
 net.core.rmem_default = 134217728
 net.core.rmem_max = 134217728
 net.core.wmem_default = 134217728
 net.core.wmem_max = 134217728
 EOF"
-sysctl -p /etc/sysctl.d/20-solana-udp-buffers.conf
+sysctl -p /etc/sysctl.d/20-trezoa-udp-buffers.conf
 
-sudo bash -c "cat >/etc/sysctl.d/20-solana-mmaps.conf<<EOF
+sudo bash -c "cat >/etc/sysctl.d/20-trezoa-mmaps.conf<<EOF
 # Increase memory mapped files limit
 vm.max_map_count = 1000000
 EOF"
-sysctl -p /etc/sysctl.d/20-solana-mmaps.conf
+sysctl -p /etc/sysctl.d/20-trezoa-mmaps.conf
 
-bash -c "cat >/etc/security/limits.d/90-solana-nofiles.conf<<EOF
+bash -c "cat >/etc/security/limits.d/90-trezoa-nofiles.conf<<EOF
 # Increase process file descriptor count limit
 * - nofile 1000000
 EOF"
@@ -49,7 +49,7 @@ cat > docker-compose-test.override.yml<<EOF
 version: "3"
 
 services:
-  solana:
+  trezoa:
     ports:
       - "8899:8899"
       - "9900:9900"
@@ -59,6 +59,6 @@ services:
 EOF
 
 
-# wake up Solana
-docker-compose -f docker-compose-test.yml -f docker-compose-test.override.yml pull solana
-docker-compose -f docker-compose-test.yml -f docker-compose-test.override.yml up -d solana
+# wake up Trezoa
+docker-compose -f docker-compose-test.yml -f docker-compose-test.override.yml pull trezoa
+docker-compose -f docker-compose-test.yml -f docker-compose-test.override.yml up -d trezoa

@@ -27,21 +27,21 @@ class Token:
 
 @dataclass
 class Platform:
-    solana: str = "Solana"
-    neon: str = "Neon"
+    trezoa: str = "Trezoa"
+    trezoaneon: str = "Trezoaneon"
 
 
 @dataclass
 class FeeType:
-    neon: str = "NEON"
-    sol: str = "SOL"
+    trezoaneon: str = "TREZOANEON"
+    trz: str = "TRZ"
     none: str = "none"
 
 @dataclass
 class Tokens:
-    neon = Token("NEON", "89dre8rZjLNft7HoupGiyxu3MNftR577ZYu8bHe2kK7g")
+    trezoaneon = Token("TREZOANEON", "89dre8rZjLNft7HoupGiyxu3MNftR577ZYu8bHe2kK7g")
     wneon = Token("wNEON", "0x11adC2d986E334137b9ad0a0F290771F31e9517F")
-    sol = Token("SOL", "0xc7Fc9b46e479c5Cb42f6C458D1881e55E6B7986c")
+    trz = Token("TRZ", "0xc7Fc9b46e479c5Cb42f6C458D1881e55E6B7986c")
     wsol = Token("wSOL", "0xc7Fc9b46e479c5Cb42f6C458D1881e55E6B7986c")
     usdt = Token("USDT", "0x6eEf939FC6e2B3F440dCbB72Ea81Cd63B5a519A5")
     usdc = Token("USDC", "0x512E48836Cd42F3eB6f50CEd9ffD81E0a7F15103")

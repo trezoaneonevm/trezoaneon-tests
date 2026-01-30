@@ -28,7 +28,7 @@ LOG = logging.getLogger(__name__)
 
 def get_token_balance(op: operator.Operator) -> tp.Dict:
     """Return tokens balance"""
-    return dict(neon=op.get_neon_balance(), sol=op.get_solana_balance())
+    return dict(trezoaneon=op.get_neon_balance(), trz=op.get_solana_balance())
 
 
 def execute_before(*attrs) -> tp.Callable:
@@ -87,8 +87,8 @@ def operator_economy_balance(environment, **kwargs):
     balance = get_token_balance(environment.op)
     operator_balance = tabulate.tabulate(
         [
-            ["NEON", environment.pre_balance["neon"], balance["neon"]],
-            ["SOL", environment.pre_balance["sol"], balance["sol"]],
+            ["TREZOANEON", environment.pre_balance["trezoaneon"], balance["trezoaneon"]],
+            ["TRZ", environment.pre_balance["trz"], balance["trz"]],
         ],
         headers=["Token", "Balance before", "Balance after"],
         tablefmt="fancy_outline",

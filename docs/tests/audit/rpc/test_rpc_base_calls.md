@@ -15,7 +15,7 @@ Tests for rpc endpoints (check availability and basic functionality)
 | TestRpcBaseCalls::test_eth_get_code_wrong_address               | Get code with the wrong address                           |         |
 | TestRpcBaseCalls::test_web3_client_version                      | Get web3_client_version                                   |         |
 | TestRpcBaseCalls::test_net_version                              | Get net_version                                           |         |
-| TestRpcBaseCalls::test_eth_send_raw_transaction                 | Basic check that sendRawTransaction work (send 1 neon)    |         |
+| TestRpcBaseCalls::test_eth_send_raw_transaction                 | Basic check that sendRawTransaction work (send 1 trezoaneon)    |         |
 | TestRpcBaseCalls::test_eth_sendRawTransaction_max_size          | Get sendRawTransaction with max size of transaction       |         |
 | TestRpcBaseCalls::test_eth_sendRawTransaction_max_contract_size | Get sendRawTransaction with max size of contract          |         |
 | TestRpcBaseCalls::test_eth_block_number                         | Get block by number                                       |         |
@@ -29,4 +29,4 @@ Tests for rpc endpoints (check availability and basic functionality)
 | TestRpcBaseCalls::test_eth_get_work                             | Get get work value                                        |         |
 | TestRpcBaseCalls::test_eth_hash_rate                            | Get get hash rate value                                   |         |
 | TestRpcBaseCalls::test_check_unsupported_methods                | Verify that unsupported methods return error              |         |
-| TestRpcBaseCalls::test_get_evm_params                           | Get neon evm parameters                                   |         |
+| TestRpcBaseCalls::test_get_evm_params                           | Get trezoaneon evm parameters                                   |         |

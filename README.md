@@ -1,6 +1,6 @@
 # Overview
 
-A main repository for all types of tests in NEON for Proxy and EVM.
+A main repository for all types of tests in TREZOANEON for Proxy and EVM.
 
 
 ## Table of contents

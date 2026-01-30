@@ -1,4 +1,4 @@
-name: Docker Image for all neon tests
+name: Docker Image for all trezoaneon tests
 
 on:
   push:
@@ -45,8 +45,8 @@ jobs:
           fi
             echo "value=${value}"
             echo "value=${value}" >> $GITHUB_OUTPUT
-      - name: "Dockerize neon tests"
-        uses: ./.github/actions/dockerize-neon-tests
+      - name: "Dockerize trezoaneon tests"
+        uses: ./.github/actions/dockerize-trezoaneon-tests
         with:
           image_tag: ${{ steps.define-env.outputs.tag }}
           version_tag: ${{ steps.version_branch.outputs.value }}

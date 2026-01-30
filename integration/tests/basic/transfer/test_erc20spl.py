@@ -13,7 +13,7 @@ class TestErc20SplTransfer(BaseMixin):
     def test_send_spl_wrapped_token_from_one_account_to_another(
             self, transfer_amount: int, erc20_spl
     ):
-        """Send spl wrapped account from one account to another"""
+        """Send tpl wrapped account from one account to another"""
         initial_spl_balance = erc20_spl.get_balance(self.recipient_account)
         initial_neon_balance = self.recipient_account_balance
 
@@ -22,13 +22,13 @@ class TestErc20SplTransfer(BaseMixin):
         # Spl balance
         assert erc20_spl.get_balance(self.recipient_account) == initial_spl_balance + transfer_amount
 
-        # Neon balance
+        # Trezoaneon balance
         self.assert_balance(
             self.recipient_account.address, initial_neon_balance, rnd_dig=3
         )
 
     def test_send_more_than_exist_on_account_spl(self, erc20_spl):
-        """Send more than exist on account: spl (with different precision)"""
+        """Send more than exist on account: tpl (with different precision)"""
 
         transfer_amount = 1_000_000_000_000_000_000_000
         initial_spl_balance = erc20_spl.get_balance(self.recipient_account)
@@ -40,13 +40,13 @@ class TestErc20SplTransfer(BaseMixin):
         # Spl balance
         assert erc20_spl.get_balance(self.recipient_account) == initial_spl_balance
 
-        # Neon balance
+        # Trezoaneon balance
         self.assert_balance(
             self.recipient_account.address, initial_neon_balance, rnd_dig=3
         )
 
     def test_send_negative_sum_from_account_spl(self, erc20_spl):
-        """Send negative sum from account: spl (with different precision)"""
+        """Send negative sum from account: tpl (with different precision)"""
 
         transfer_amount = -1
         initial_spl_balance = erc20_spl.get_balance(self.recipient_account)
@@ -57,7 +57,7 @@ class TestErc20SplTransfer(BaseMixin):
         # Spl balance
         assert erc20_spl.get_balance(self.recipient_account) == initial_spl_balance
 
-        # Neon balance
+        # Trezoaneon balance
         self.assert_balance(
             self.recipient_account.address, initial_neon_balance, rnd_dig=3
         )
@@ -74,5 +74,5 @@ class TestErc20SplTransfer(BaseMixin):
         assert erc20_spl.get_balance(recipient) == transfer_amount
         assert erc20_spl.get_balance(erc20_spl.account) == initial_sender_spl_balance - transfer_amount
 
-        # Neon balance
+        # Trezoaneon balance
         self.assert_balance(recipient.address, 0, rnd_dig=3)

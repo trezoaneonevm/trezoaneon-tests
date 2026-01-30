@@ -157,7 +157,7 @@ class TestRpcBaseCalls(BaseMixin):
         """Verify implemented rpc calls work web3_clientVersion"""
         response = self.proxy_api.send_rpc("web3_clientVersion")
         assert "error" not in response
-        assert "Neon" in response["result"], "Invalid response result"
+        assert "Trezoaneon" in response["result"], "Invalid response result"
 
     def test_net_version(self):
         """Verify implemented rpc calls work work net_version"""

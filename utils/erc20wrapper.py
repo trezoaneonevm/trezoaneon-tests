@@ -2,12 +2,12 @@ import pathlib
 
 import solcx
 from eth_account.signers.local import LocalAccount
-from solana.rpc.commitment import Confirmed
-from solana.rpc.types import TxOpts
-from solana.transaction import Transaction
+from trezoa.rpc.commitment import Confirmed
+from trezoa.rpc.types import TxOpts
+from trezoa.transaction import Transaction
 
 from . import web3client
-from .metaplex import create_metadata_instruction_data, create_metadata_instruction
+from .trezoaplex import create_metadata_instruction_data, create_metadata_instruction
 
 INIT_TOKEN_AMOUNT = 1000000000000000
 
@@ -91,7 +91,7 @@ class ERC20Wrapper:
         return instruction_receipt
 
     def get_wrapper_contract(self):
-        contract_path = (pathlib.Path.cwd() / "contracts" / "EIPs" / "ERC20" / "IERC20ForSpl.sol").absolute()
+        contract_path = (pathlib.Path.cwd() / "contracts" / "EIPs" / "ERC20" / "IERC20ForSpl.trz").absolute()
 
         with open(contract_path, "r") as s:
             source = s.read()

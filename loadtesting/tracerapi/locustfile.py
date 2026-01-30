@@ -273,7 +273,7 @@ class EthGetBalanceTasksSet(BaseEthRPCATasksSet):
             tx['additional_info']['recipient_balance_after'])
         response_balance = float.fromhex(response['result']) / 1e18
 
-        if tx['additional_info']['type'] == 'neon':
+        if tx['additional_info']['type'] == 'trezoaneon':
             assert math.isclose(
                 abs(round(response_balance - expected_balance, 3)), 0.0, rel_tol=1e-3)
         else:
@@ -291,7 +291,7 @@ class EthGetBalanceTasksSet(BaseEthRPCATasksSet):
             tx['additional_info']['recipient_balance_after'])
         response_balance = float.fromhex(response['result']) / 1e18
 
-        if tx['additional_info']['type'] == 'neon':
+        if tx['additional_info']['type'] == 'trezoaneon':
             assert math.isclose(
                 abs(round(response_balance - expected_balance, 3)), 0.0, rel_tol=1e-3)
         else:

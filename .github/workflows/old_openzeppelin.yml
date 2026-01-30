@@ -13,11 +13,11 @@ on:
           - devnet
       runner:
         type: choice
-        default: neon-hosted
+        default: trezoaneon-hosted
         required: true
         description: "Where to run tests (our runner or github)"
         options:
-          - neon-hosted
+          - trezoaneon-hosted
           - ubuntu-20.04
       jobsNumber:
         description: "Count of parallel jobs"
@@ -27,7 +27,7 @@ on:
 env:
   JOBS_NUMBER: "8"
   NETWORK: night-stand
-  RUNNER: neon-hosted
+  RUNNER: trezoaneon-hosted
   IMAGE:  ${{ vars.DOCKERHUB_ORG_NAME }}/neon_tests
   BUILD_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
@@ -74,7 +74,7 @@ jobs:
     env:
       AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
       AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
-      IMAGE_TAG: "neon-release-v3.4-solc0.7"
+      IMAGE_TAG: "trezoaneon-release-v3.4-solc0.7"
       CONTAINER:  oz-3.4-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v3
@@ -123,7 +123,7 @@ jobs:
     env:
       AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
       AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
-      IMAGE_TAG: "neon-release-v2.5-solc0.5"
+      IMAGE_TAG: "trezoaneon-release-v2.5-solc0.5"
       CONTAINER:  oz-2.5-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v3

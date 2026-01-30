@@ -2,13 +2,13 @@ import random
 
 import pytest
 import web3
-from solana.rpc.types import Commitment, TxOpts
-from solana.transaction import Transaction
+from trezoa.rpc.types import Commitment, TxOpts
+from trezoa.transaction import Transaction
 from solders.rpc.responses import GetTransactionResp
 from solders.signature import Signature
-from spl.token.client import Token as SplToken
-from spl.token.constants import TOKEN_PROGRAM_ID
-from spl.token.instructions import (
+from tpl.token.client import Token as SplToken
+from tpl.token.constants import TOKEN_PROGRAM_ID
+from tpl.token.instructions import (
     create_associated_token_account,
     get_associated_token_address,
 )
@@ -27,7 +27,7 @@ def wneon(web3_client, faucet, class_account):
 
 
 @allure.feature("Ethereum compatibility")
-@allure.story("Wrapped NEON tests")
+@allure.story("Wrapped TREZOANEON tests")
 class TestWNeon(BaseMixin):
     SPL_TOKEN_PROGRAM_ID = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
 

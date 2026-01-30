@@ -3,7 +3,7 @@ import requests
 from utils.web3client import NeonChainWeb3Client
 
 
-web_cli = NeonChainWeb3Client("http://142.132.165.47:9090/solana")
+web_cli = NeonChainWeb3Client("http://142.132.165.47:9090/trezoa")
 
 users = [
     "0x0c19062861650faac0a7d290ca87e740de4abf0380096a3f3540530f89048e73",
@@ -52,7 +52,7 @@ for _ in range(100):
     new_user = web_cli._web3.eth.account.from_key(random.choice(users)).address
     amount = random.randint(0, 5)
     tx = web_cli.send_neon(u, new_user, amount)
-    print(f"Send neon from {u.address} to {new_user} - {amount}")
+    print(f"Send trezoaneon from {u.address} to {new_user} - {amount}")
 
 print("--- Final user balances")
 for user in users:

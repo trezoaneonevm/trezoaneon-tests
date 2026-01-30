@@ -3,7 +3,7 @@ import boto3
 import pathlib
 import mimetypes
 
-NEON_TESTS_BUCKET_NAME = os.environ.get("AWS_S3_BUCKET", "neon-test-allure")
+NEON_TESTS_BUCKET_NAME = os.environ.get("AWS_S3_BUCKET", "trezoaneon-test-allure")
 
 
 client = boto3.client("s3", region_name=os.environ.get("AWS_REGION", "eu-central-1"))

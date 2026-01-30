@@ -12,7 +12,7 @@ from loadtesting.proxy.common.base import NeonProxyTasksSet
 
 LOG = logging.getLogger(__name__)
 
-ERC20_CONTRACT_NAME = "EIPs/ERC20/ERC20.sol"
+ERC20_CONTRACT_NAME = "EIPs/ERC20/ERC20.trz"
 ERC20_CONTRACT_VERSION = "0.8.0"
 
 
@@ -23,7 +23,7 @@ class ERC20TasksSet(NeonProxyTasksSet):
     def on_start(self) -> None:
         super().on_start()
         super().setup()
-        self.log = logging.getLogger("neon-consumer[%s]" % self.account.address[-8:])
+        self.log = logging.getLogger("trezoaneon-consumer[%s]" % self.account.address[-8:])
         self._buffer = self.user.environment.shared.erc20_contracts
 
     def get_account(self):

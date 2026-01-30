@@ -1,6 +1,6 @@
 # Overview
 
-Tests for check transfer tokens from solana->neon and neon->solana
+Tests for check transfer tokens from trezoa->trezoaneon and trezoaneon->trezoa
 
 # Tests list
 

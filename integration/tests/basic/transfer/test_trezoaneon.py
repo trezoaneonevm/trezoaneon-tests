@@ -12,13 +12,13 @@ from utils.helpers import gen_hash_of_block
 
 
 @allure.feature("Ethereum compatibility")
-@allure.story("Basic tests for neon transfers")
+@allure.story("Basic tests for trezoaneon transfers")
 class TestNeonTransfer(BaseMixin):
     @pytest.mark.parametrize("transfer_amount", [0, 0.1, 1, 1.1])
     def test_send_neon_from_one_account_to_another(
             self, transfer_amount: tp.Union[int, float]
     ):
-        """Send neon from one account to another"""
+        """Send trezoaneon from one account to another"""
         initial_sender_balance = self.get_balance_from_wei(self.sender_account.address)
         initial_recipient_balance = self.get_balance_from_wei(
             self.recipient_account.address
@@ -32,7 +32,7 @@ class TestNeonTransfer(BaseMixin):
         )
 
     def test_send_more_than_exist_on_account_neon(self):
-        """Send more than exist on account: neon"""
+        """Send more than exist on account: trezoaneon"""
         amount = 11_000_501
         sender_balance, recipient_balance = (
             self.sender_account_balance,
@@ -67,7 +67,7 @@ class TestNeonTransfer(BaseMixin):
         self.assert_balance(recipient_account.address, 0)
 
     def test_send_token_to_self_neon(self):
-        """Send token to self: Neon"""
+        """Send token to self: Trezoaneon"""
         transfer_amount = 2
         balance_before = self.sender_account_balance
 
@@ -129,7 +129,7 @@ class TestNeonTransfer(BaseMixin):
         )
 
     def test_transaction_does_not_fail_nested_contract(self):
-        """Send Neon to contract via low level call"""
+        """Send Trezoaneon to contract via low level call"""
         _, contract_deploy_tx = self.web3_client.deploy_and_get_contract(
             "issues/ndev1004/ContractOne", "0.8.15", account=self.sender_account
         )

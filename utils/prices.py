@@ -4,7 +4,7 @@ import logging
 import time
 
 from pythclient.pythaccounts import PythPriceAccount
-from pythclient.solana import (
+from pythclient.trezoa import (
     SolanaClient,
     SolanaPublicKey,
     SOLANA_MAINNET_HTTP_ENDPOINT,
@@ -52,7 +52,7 @@ async def get_price(solana_address: str, feed_address: str):
 
 
 def get_sol_price() -> float:
-    """Get SOL price from Solana mainnet"""
+    """Get TRZ price from Trezoa mainnet"""
     for network in SOL_FEED_ADDRESSES:
         try:
             result = asyncio.run(
@@ -63,10 +63,10 @@ def get_sol_price() -> float:
             )
             break
         except Exception as e:
-            LOG.warning(f"Get error when try to get SOL price from: {network}: {e}")
+            LOG.warning(f"Get error when try to get TRZ price from: {network}: {e}")
             time.sleep(5)
     else:
-        raise AssertionError("Can't get SOL price for all networks")
+        raise AssertionError("Can't get TRZ price for all networks")
     return result
 
 
@@ -81,8 +81,8 @@ def get_neon_price() -> float:
             )
             break
         except Exception as e:
-            LOG.warning(f"Get error when try to get NEON price from: {network}: {e}")
+            LOG.warning(f"Get error when try to get TREZOANEON price from: {network}: {e}")
             time.sleep(5)
     else:
-        raise AssertionError("Can't get NEON price for all networks")
+        raise AssertionError("Can't get TREZOANEON price for all networks")
     return result

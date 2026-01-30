@@ -59,7 +59,7 @@ def context(
 
 @pytest.fixture
 def request_sol(solana_url: str) -> None:
-    """Airdrop SOL"""
+    """Airdrop TRZ"""
     json_doc = {
         "jsonrpc": "2.0",
         "id": str(uuid.uuid4()),
@@ -84,9 +84,9 @@ class TestNeonPass:
     ) -> bool:
         """Compare balance"""
         balance = float(getattr(page, f"{token.name.lower()}_balance"))
-        if platform == Platform.neon:
+        if platform == Platform.trezoaneon:
             return init_balance > balance
-        elif platform == Platform.solana:
+        elif platform == Platform.trezoa:
             return init_balance < balance
 
     @pytest.fixture
@@ -113,15 +113,15 @@ class TestNeonPass:
     @pytest.mark.parametrize(
         "platform, token, fee_type",
         [
-            (Platform.solana, Tokens.neon, FeeType.neon),
-            (Platform.solana, Tokens.neon, FeeType.sol),
-            (Platform.solana, Tokens.sol, FeeType.none),
-            (Platform.solana, Tokens.usdt, FeeType.none),
-            (Platform.solana, Tokens.usdc, FeeType.none),
-            (Platform.neon, Tokens.neon, FeeType.none),
-            (Platform.neon, Tokens.wsol, FeeType.none),
-            (Platform.neon, Tokens.usdt, FeeType.none),
-            (Platform.neon, Tokens.usdc, FeeType.none),
+            (Platform.trezoa, Tokens.trezoaneon, FeeType.trezoaneon),
+            (Platform.trezoa, Tokens.trezoaneon, FeeType.trz),
+            (Platform.trezoa, Tokens.trz, FeeType.none),
+            (Platform.trezoa, Tokens.usdt, FeeType.none),
+            (Platform.trezoa, Tokens.usdc, FeeType.none),
+            (Platform.trezoaneon, Tokens.trezoaneon, FeeType.none),
+            (Platform.trezoaneon, Tokens.wsol, FeeType.none),
+            (Platform.trezoaneon, Tokens.usdt, FeeType.none),
+            (Platform.trezoaneon, Tokens.usdc, FeeType.none),
         ],
         ids=str,
     )
@@ -145,7 +145,7 @@ class TestNeonPass:
             metamask_page.page.bring_to_front()
             libs.try_until(
                 lambda: init_balance < metamask_page.get_balance(token)
-                if platform == Platform.solana
+                if platform == Platform.trezoa
                 else init_balance > metamask_page.get_balance(token),
                 timeout=60,
                 interval=5,

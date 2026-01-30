@@ -18,9 +18,9 @@ class NeonIterativeTasksSet(NeonProxyTasksSet):
     @task
     def task_deploy_big_tx(self):
         """Transferring funds to a random account"""
-        LOG.info(f"Deploy contract: BigDeploy.sol from user {self.account.address}")
+        LOG.info(f"Deploy contract: BigDeploy.trz from user {self.account.address}")
         contract, receipt = self.web3_client.deploy_and_get_contract(
-            "common/BigDeploy.sol", "0.8.16", self.account, "Contract1"
+            "common/BigDeploy.trz", "0.8.16", self.account, "Contract1"
         )
         LOG.info(f"Contract deployed: {receipt.contractAddress}")
         return receipt

@@ -7,10 +7,10 @@ import allure
 import base58
 import pytest
 from _pytest.config import Config
-from solana.keypair import Keypair
-from solana.publickey import PublicKey
-from solana.rpc import commitment
-from solana.rpc.types import TxOpts
+from trezoa.keypair import Keypair
+from trezoa.publickey import PublicKey
+from trezoa.rpc import commitment
+from trezoa.rpc.types import TxOpts
 
 from utils.apiclient import JsonRPCSession
 from utils.consts import LAMPORT_PER_SOL
@@ -88,23 +88,23 @@ def prepare_account(operator, faucet, web3_client: NeonChainWeb3Client):
     """Create new account for tests and save operator pre and post balances"""
     with allure.step("Create account for tests"):
         acc = web3_client.eth.account.create()
-    with allure.step(f"Request {NEON_AIRDROP_AMOUNT} NEON from faucet for {acc.address}"):
+    with allure.step(f"Request {NEON_AIRDROP_AMOUNT} TREZOANEON from faucet for {acc.address}"):
         faucet.request_neon(acc.address, NEON_AIRDROP_AMOUNT)
         assert web3_client.get_balance(acc) == NEON_AIRDROP_AMOUNT
     start_neon_balance = operator.get_neon_balance()
     start_sol_balance = operator.get_solana_balance()
     with allure.step(
-        f"Operator initial balance: {start_neon_balance / LAMPORT_PER_SOL} NEON {start_sol_balance / LAMPORT_PER_SOL} SOL"
+        f"Operator initial balance: {start_neon_balance / LAMPORT_PER_SOL} TREZOANEON {start_sol_balance / LAMPORT_PER_SOL} TRZ"
     ):
         pass
     yield acc
     end_neon_balance = operator.get_neon_balance()
     end_sol_balance = operator.get_solana_balance()
     with allure.step(
-        f"Operator end balance: {end_neon_balance / LAMPORT_PER_SOL} NEON {end_sol_balance / LAMPORT_PER_SOL} SOL"
+        f"Operator end balance: {end_neon_balance / LAMPORT_PER_SOL} TREZOANEON {end_sol_balance / LAMPORT_PER_SOL} TRZ"
     ):
         pass
-    with allure.step(f"Account end balance: {web3_client.get_balance(acc)} NEON"):
+    with allure.step(f"Account end balance: {web3_client.get_balance(acc)} TREZOANEON"):
         pass
 
 

@@ -17,7 +17,7 @@ class NeonIterativeTasksSet(NeonProxyTasksSet):
         super().on_start()
         self.prepare_account()
         contract, contract_deploy_tx = self.web3_client.deploy_and_get_contract(
-            "common/Counter.sol", "0.8.10", account=self.account
+            "common/Counter.trz", "0.8.10", account=self.account
         )
         self.contract = contract
 

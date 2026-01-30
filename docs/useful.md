@@ -1,13 +1,13 @@
 # Useful tips
 
 
-## How to get NEON operator reward address
+## How to get TREZOANEON operator reward address
 
-To get the NEON Operator reward address from Solana Private, we need to use:
+To get the TREZOANEON Operator reward address from Trezoa Private, we need to use:
 ```python
 import os
 import json
-from solana.account import Account
+from trezoa.account import Account
 from common_neon.address import EthereumAddress
 
 keys = []
@@ -18,9 +18,9 @@ for f in os.listdir("operator-keypairs"):
 ```
 
 
-## How to get NEON address for Chainlink feed
+## How to get TREZOANEON address for Chainlink feed
 
-To get a NEON address for Oracles Solana feeds:
+To get a TREZOANEON address for Oracles Trezoa feeds:
 
 ```python
 print(f'0x{binascii.hexlify(base58.b58decode(solana_address)).decode()}')

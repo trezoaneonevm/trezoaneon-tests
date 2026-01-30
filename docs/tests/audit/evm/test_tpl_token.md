@@ -1,6 +1,6 @@
 # Overview
 
-Verify integration with SPL solana program
+Verify integration with TPL trezoa program
 
 # Tests list
 

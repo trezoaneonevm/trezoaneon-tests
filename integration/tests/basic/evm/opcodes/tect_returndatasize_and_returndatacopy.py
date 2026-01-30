@@ -8,7 +8,7 @@ from utils.helpers import generate_text
 EXPECTED_RESULTS_STATIC = [("makeRevert()", "Revert msg"),
                            ("makeReturn()", "teststring"),
                            ("makeStop()", ""),
-                           #    ("makeInvalid()", ""), INVALID opcode is not supported by Neon EVM
+                           #    ("makeInvalid()", ""), INVALID opcode is not supported by Trezoaneon EVM
                            ]
 
 EXPECTED_RESULTS = EXPECTED_RESULTS_STATIC + [("makeSelfdestruct()", "")]

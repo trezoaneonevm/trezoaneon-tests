@@ -3,14 +3,14 @@ import json
 import pytest
 import allure
 from _pytest.config import Config
-from solana.publickey import PublicKey
-from solana.keypair import Keypair
-from solana.rpc.commitment import Commitment
-from solana.rpc.types import TxOpts
-from solana.transaction import Transaction
-from spl.token.client import Token as SplToken
-from spl.token.constants import TOKEN_PROGRAM_ID
-from spl.token.instructions import (
+from trezoa.publickey import PublicKey
+from trezoa.keypair import Keypair
+from trezoa.rpc.commitment import Commitment
+from trezoa.rpc.types import TxOpts
+from trezoa.transaction import Transaction
+from tpl.token.client import Token as SplToken
+from tpl.token.constants import TOKEN_PROGRAM_ID
+from tpl.token.instructions import (
     create_associated_token_account,
     get_associated_token_address,
 )
@@ -27,14 +27,14 @@ wSOL = {
     "address_spl": "So11111111111111111111111111111111111111112",
     "address": "0x16869acc45BA20abEFB2DdE2096F66373fDe364F",
     "decimals": 9,
-    "name": "Wrapped SOL",
+    "name": "Wrapped TRZ",
     "symbol": "wSOL",
-    "logo_uri": "https://raw.githubusercontent.com/neonevm/token-list/master/assets/solana-wsol-logo.svg",
+    "logo_uri": "https://raw.githubusercontent.com/neonevm/token-list/master/assets/trezoa-wsol-logo.svg",
 }
 
 
-@allure.feature("Transfer NEON <-> Solana")
-@allure.story("Deposit from Solana to NEON")
+@allure.feature("Transfer TREZOANEON <-> Trezoa")
+@allure.story("Deposit from Trezoa to TREZOANEON")
 class TestDeposit(BaseMixin):
     def withdraw_neon(self, dest_acc, move_amount):
         contract, _ = self.web3_client.deploy_and_get_contract(
@@ -75,7 +75,7 @@ class TestDeposit(BaseMixin):
     def test_transfer_neon_from_solana_to_neon(
         self, new_account, solana_account, pytestconfig: Config, neon_mint, erc20_spl
     ):
-        """Transfer Neon from Solana -> Neon"""
+        """Transfer Trezoaneon from Trezoa -> Trezoaneon"""
         amount = 0.1
         full_amount = int(amount * LAMPORT_PER_SOL)
         evm_loader_id = pytestconfig.environment.evm_loader
@@ -126,7 +126,7 @@ class TestDeposit(BaseMixin):
             ata_address, commitment=Commitment("confirmed")
         )
 
-        # wrap SOL
+        # wrap TRZ
         wrap_sol_tx = Transfer.wSOL_tx(
             self.sol_client, wSOL, full_amount, solana_account.public_key, ata_address
         )
@@ -156,8 +156,8 @@ class TestDeposit(BaseMixin):
         )
 
 
-@allure.feature("Transfer NEON <-> Solana")
-@allure.story("Withdraw from NEON to Solana")
+@allure.feature("Transfer TREZOANEON <-> Trezoa")
+@allure.story("Withdraw from TREZOANEON to Trezoa")
 class TestWithdraw(BaseTests):
     def withdraw(self, dest_acc, move_amount, withdraw_contract):
         instruction_tx = withdraw_contract.functions.withdraw(
@@ -177,7 +177,7 @@ class TestWithdraw(BaseTests):
     def test_success_withdraw_to_non_existing_account(
         self, pytestconfig: Config, withdraw_contract, neon_mint, solana_account
     ):
-        """Should successfully withdraw NEON tokens to previously non-existing Associated Token Account"""
+        """Should successfully withdraw TREZOANEON tokens to previously non-existing Associated Token Account"""
         dest_acc = Keypair.generate()
         self.sol_client.request_airdrop(dest_acc.public_key, 1_000_000_000)
 
@@ -208,7 +208,7 @@ class TestWithdraw(BaseTests):
     def test_success_withdraw_to_existing_account(
         self, pytestconfig: Config, withdraw_contract, neon_mint, solana_account
     ):
-        """Should successfully withdraw NEON tokens to existing Associated Token Account"""
+        """Should successfully withdraw TREZOANEON tokens to existing Associated Token Account"""
         dest_acc = solana_account
 
         wait_condition(lambda: self.sol_client.get_balance(dest_acc.public_key) != 0)

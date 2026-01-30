@@ -7,17 +7,17 @@ import base58
 import pytest
 import web3
 import web3.exceptions
-from solana.publickey import PublicKey
-from solana.rpc.types import TokenAccountOpts, TxOpts
-from solana.transaction import Transaction
-from spl.token.instructions import (
+from trezoa.publickey import PublicKey
+from trezoa.rpc.types import TokenAccountOpts, TxOpts
+from trezoa.transaction import Transaction
+from tpl.token.instructions import (
     create_associated_token_account,
     get_associated_token_address,
 )
 
 from integration.tests.basic.helpers.assert_message import ErrorMessage
 from integration.tests.basic.helpers.basic import BaseMixin
-from utils import metaplex
+from utils import trezoaplex
 from utils.consts import ZERO_ADDRESS
 from utils.erc721ForMetaplex import ERC721ForMetaplex
 from utils.helpers import gen_hash_of_block, generate_text, wait_condition
@@ -35,7 +35,7 @@ NOT_ENOUGH_GAS_PARAMS = (
 
 
 @allure.feature("ERC Verifications")
-@allure.story("ERC721: Verify integration with Metaplex")
+@allure.story("ERC721: Verify integration with Trezoaplex")
 class TestERC721(BaseMixin):
     @pytest.fixture(scope="function")
     def token_id(self, erc721):
@@ -44,13 +44,13 @@ class TestERC721(BaseMixin):
         token_id = erc721.mint(seed, erc721.account.address, uri)
         yield token_id
 
-    @allure.step("Check metaplex data")
+    @allure.step("Check trezoaplex data")
     def metaplex_checks(self, token_id):
         solana_acc = base58.b58encode(token_id.to_bytes(32, "big")).decode("utf-8")
-        metaplex.wait_account_info(self.sol_client, solana_acc)
-        metadata = metaplex.get_metadata(self.sol_client, solana_acc)
+        trezoaplex.wait_account_info(self.sol_client, solana_acc)
+        metadata = trezoaplex.get_metadata(self.sol_client, solana_acc)
         assert metadata["mint"] == solana_acc.encode("utf-8")
-        assert metadata["data"]["name"] == "Metaplex"
+        assert metadata["data"]["name"] == "Trezoaplex"
         assert metadata["data"]["symbol"] == "MPL"
         assert metadata["is_mutable"] is False
 
@@ -101,7 +101,7 @@ class TestERC721(BaseMixin):
 
     def test_name(self, erc721):
         name = erc721.contract.functions.name().call()
-        assert name == "Metaplex"
+        assert name == "Trezoaplex"
 
     def test_symbol(self, erc721):
         symbol = erc721.contract.functions.symbol().call()

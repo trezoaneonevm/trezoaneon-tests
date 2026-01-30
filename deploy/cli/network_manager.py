@@ -21,7 +21,7 @@ class NetworkManager():
                 environments = defaultdict(dict)
                 for var in EXPANDED_ENVS:
                     environments[NETWORK_NAME].update({var.lower(): os.environ.get(var, "")})
-                environments[NETWORK_NAME]['network_ids'] = {'neon': os.environ.get('NETWORK_ID', "")}
+                environments[NETWORK_NAME]['network_ids'] = {'trezoaneon': os.environ.get('NETWORK_ID', "")}
                 self.networks.update(environments)
 
     def get_network_param(self, network, params=None):

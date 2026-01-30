@@ -17,7 +17,7 @@ from ui.pages import metamask, neon_faucet
 from ui.plugins import browser
 
 NEON_FAUCET_URL = "https://neonfaucet.org/"
-"""Neon Test Airdrops
+"""Trezoaneon Test Airdrops
 """
 
 BASE_NEON_BALANCE = 7000
@@ -87,7 +87,7 @@ class TestMetaMaskPipeLIne:
 
     @pytest.mark.parametrize(
         "tokens",
-        [libs.Tokens.neon.name, libs.Tokens.usdt.name],
+        [libs.Tokens.trezoaneon.name, libs.Tokens.usdt.name],
     )
     def test_get_tokens_from_faucet(
         self,
@@ -95,7 +95,7 @@ class TestMetaMaskPipeLIne:
         neon_faucet_page: neon_faucet.NeonTestAirdropsPage,
         tokens: str,
     ) -> None:
-        """Checks Neon faucet pipeline"""
+        """Checks Trezoaneon faucet pipeline"""
         balance_before_airdrop_test = int(getattr(metamask_page, f"{tokens.lower()}_balance"))
         neon_faucet_page.connect_wallet()
         neon_faucet_page.send_tokens(tokens, 100)

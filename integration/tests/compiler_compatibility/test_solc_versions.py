@@ -25,7 +25,7 @@ class TestSolcCompatibility(Erc20CommonChecks):
     @pytest.fixture(scope="class")
     def erc20_solc(self, web3_client, class_account, solc_version):
         contract, _ = web3_client.deploy_and_get_contract(
-            "EIPs/ERC20/ERC20.sol",
+            "EIPs/ERC20/ERC20.trz",
             solc_version,
             class_account,
             contract_name="ERC20",

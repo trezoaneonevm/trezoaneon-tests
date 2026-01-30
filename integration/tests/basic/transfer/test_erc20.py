@@ -59,7 +59,7 @@ class TestErc20Transfer(BaseMixin):
         assert erc20_simple.get_balance(
             erc20_simple.owner) == initial_sender_erc20_balance, AssertMessage.CONTRACT_BALANCE_IS_WRONG.value
 
-        # Neon balance
+        # Trezoaneon balance
         self.assert_balance(
             erc20_simple.owner.address,
             initial_sender_neon_balance,
@@ -86,7 +86,7 @@ class TestErc20Transfer(BaseMixin):
         assert erc20_simple.get_balance(
             erc20_simple.owner) == initial_sender_erc20_balance, AssertMessage.CONTRACT_BALANCE_IS_WRONG.value
 
-        # Neon balance
+        # Trezoaneon balance
         self.assert_balance(
             erc20_simple.owner.address,
             initial_sender_neon_balance,
@@ -108,7 +108,7 @@ class TestErc20Transfer(BaseMixin):
         # ERC20 balance (now the balance is the same as before the transfer)
         assert erc20_simple.get_balance(erc20_simple.owner) == initial_sender_erc20_balance, \
             AssertMessage.CONTRACT_BALANCE_IS_WRONG.value
-        # Neon balance
+        # Trezoaneon balance
         assert initial_sender_neon_balance > self.get_balance_from_wei(
             erc20_simple.owner.address
         )
@@ -127,7 +127,7 @@ class TestErc20Transfer(BaseMixin):
             AssertMessage.CONTRACT_BALANCE_IS_WRONG.value
         assert erc20_simple.get_balance(recipient) == transfer_amount, \
             AssertMessage.CONTRACT_BALANCE_IS_WRONG.value
-        # Neon balance
+        # Trezoaneon balance
         assert initial_sender_neon_balance > self.get_balance_from_wei(
             erc20_simple.owner.address
         )

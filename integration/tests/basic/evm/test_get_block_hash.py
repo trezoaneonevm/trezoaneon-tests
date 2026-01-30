@@ -1,6 +1,6 @@
 import allure
 
-from solana.transaction import PublicKey
+from trezoa.transaction import PublicKey
 from hexbytes import HexBytes
 
 from integration.tests.basic.helpers.basic import BaseMixin

@@ -23,7 +23,7 @@ on:
         required: true
         description: "Where to run tests (our runner or github)"
         options:
-          - neon-hosted
+          - trezoaneon-hosted
           - aws-hosted
           - ubuntu-20.04
       numprocesses:
@@ -39,7 +39,7 @@ on:
           - auto
 env:
   NETWORK: night-stand
-  RUNNER: neon-hosted
+  RUNNER: trezoaneon-hosted
   BUILD_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
   SOLANA_URL: "${{ secrets.SOLANA_URL }}"
   NUMPROCESSES: 4
@@ -51,9 +51,9 @@ jobs:
     runs-on: ubuntu-20.04
     steps:
       - uses: actions/checkout@v3
-      - name: "Dockerize neon tests"
+      - name: "Dockerize trezoaneon tests"
         id: requirements
-        uses: ./.github/actions/dockerize-neon-tests
+        uses: ./.github/actions/dockerize-trezoaneon-tests
         with:
           image_tag: ${{ github.sha }}
           org_name: ${{ vars.DOCKERHUB_ORG_NAME }}

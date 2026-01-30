@@ -1,6 +1,6 @@
 FROM python:3.8.10-slim-buster
 
-ENV HOME_DIR /neon-tests
+ENV HOME_DIR /trezoaneon-tests
 
 COPY . ${HOME_DIR}
 COPY ./deploy/infra/devbox/install-packages /usr/local/bin

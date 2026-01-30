@@ -4,7 +4,7 @@ import pathlib
 import glob
 from concurrent.futures import ThreadPoolExecutor
 
-from solana.transaction import Signature
+from trezoa.transaction import Signature
 
 from utils.web3client import NeonChainWeb3Client
 from utils.solana_client import SolanaClient
@@ -46,31 +46,31 @@ def check_neon_tx(tx, web3_client: NeonChainWeb3Client):
 def check_sol_tx(tx, solana_client: SolanaClient):
     res = solana_client.get_transaction(Signature.from_string(tx))
     if res.value is None:
-        print(f"Solana TRx {tx} not found")
+        print(f"Trezoa TRx {tx} not found")
         return False
     return True
 
 
 def run():
     txs = load_transactions_list()
-    w3, sol = get_web3_clients()
+    w3, trz = get_web3_clients()
     success_neon = 0
     success_sol = 0
 
-    print("Start check NEON txs")
+    print("Start check TREZOANEON txs")
     with ThreadPoolExecutor(10) as executor:
         for res in executor.map(check_neon_tx, txs.keys(), [w3]*len(txs)):
             if res is True:
                 success_neon += 1
 
     sol_txs = list(itertools.chain(*txs.values()))
-    print("Start check Solana txs")
+    print("Start check Trezoa txs")
     with ThreadPoolExecutor(10) as executor:
-        for res in executor.map(check_sol_tx, sol_txs, [sol]*len(txs)):
+        for res in executor.map(check_sol_tx, sol_txs, [trz]*len(txs)):
             if res is True:
                 success_sol += 1
-    print(f"NEON TX count: {len(txs)}, success got receipts: {success_neon}")
-    print(f"SOL TX count: {len(sol_txs)}, success got receipts: {success_sol}")
+    print(f"TREZOANEON TX count: {len(txs)}, success got receipts: {success_neon}")
+    print(f"TRZ TX count: {len(sol_txs)}, success got receipts: {success_sol}")
 
 
 if __name__ == "__main__":

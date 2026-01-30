@@ -1,9 +1,9 @@
 
-from solana.publickey import PublicKey
-from solana.system_program import TransferParams, transfer
-from solana.transaction import Transaction
-from spl.token.constants import TOKEN_PROGRAM_ID
-from spl.token.instructions import (ApproveParams, approve,
+from trezoa.publickey import PublicKey
+from trezoa.system_program import TransferParams, transfer
+from trezoa.transaction import Transaction
+from tpl.token.constants import TOKEN_PROGRAM_ID
+from tpl.token.instructions import (ApproveParams, approve,
                                     get_associated_token_address)
 
 from utils.instructions import Instruction, get_solana_wallet_signer
@@ -13,7 +13,7 @@ class Transfer:
     @staticmethod
     def neon_from_solana_to_neon_tx(solana_account, neon_wallet, neon_mint, neon_account,
                                     amount, evm_loader_id):
-        '''Transfer NEON from solana to neon transaction'''
+        '''Transfer TREZOANEON from trezoa to trezoaneon transaction'''
         tx = Transaction(fee_payer=solana_account.public_key)
         associated_token_address = get_associated_token_address(
             solana_account.public_key, neon_mint)
@@ -39,8 +39,8 @@ class Transfer:
 
         return tx
 
-    def wSOL_tx(sol_client, spl_token, amount, solana_wallet, ata_address):
-        mint_pubkey = PublicKey(spl_token['address_spl'])
+    def wSOL_tx(sol_client, tpl_token, amount, solana_wallet, ata_address):
+        mint_pubkey = PublicKey(tpl_token['address_spl'])
         wSOL_account = sol_client.get_account_info(ata_address).value
 
         tx = Transaction(fee_payer=solana_wallet)
@@ -52,7 +52,7 @@ class Transfer:
 
         return tx
 
-    def neon_transfer_tx(web3_client, sol_client, amount, spl_token, solana_account,
+    def neon_transfer_tx(web3_client, sol_client, amount, tpl_token, solana_account,
                          neon_account, erc20_spl, evm_loader_id, neon_pool_count):
 
         neon_wallet_pda = sol_client.get_neon_account_address(
@@ -60,7 +60,7 @@ class Transfer:
         neon_wallet_account = sol_client.get_account_info(
             neon_wallet_pda).value
         delegate_pda = sol_client.get_erc_auth_address(
-            neon_account.address, spl_token['address'], evm_loader_id)
+            neon_account.address, tpl_token['address'], evm_loader_id)
 
         emulate_signer = get_solana_wallet_signer(
             solana_account, neon_account, web3_client)
@@ -72,10 +72,10 @@ class Transfer:
         solana_wallet = solana_account.public_key
 
         ata_address = get_associated_token_address(
-            solana_wallet, PublicKey(spl_token['address_spl']))
+            solana_wallet, PublicKey(tpl_token['address_spl']))
 
         neon_transaction, neon_keys = Instruction.claim(neon_account,
-                                                        spl_token['address'],
+                                                        tpl_token['address'],
                                                         amount,
                                                         web3_client,
                                                         ata_address,

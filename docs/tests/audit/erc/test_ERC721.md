@@ -1,12 +1,12 @@
 # Overview
 
-Test for ERC721: Verify integration with Metaplex for NFT collections
+Test for ERC721: Verify integration with Trezoaplex for NFT collections
 
 # Tests list
 
 | Test case                                                                         | Description                                                                   | XFailed   |
 |-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------|-----------|
-| TestERC721::test_mint                                                             | Check that we can mint new token and it will registered in Metaplex           |           |
+| TestERC721::test_mint                                                             | Check that we can mint new token and it will registered in Trezoaplex           |           |
 | TestERC721::test_mint_with_used_seed                                              | Check that we can't mint with old seed                                        |           |
 | TestERC721::test_mint_can_all                                                     | Check that anyone could mint                                                  |           |
 | TestERC721::test_mint_incorrect_address                                           | Check that can't mint for bad address                                         |           |

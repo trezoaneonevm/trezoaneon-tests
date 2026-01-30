@@ -43,7 +43,7 @@ def save_transactions_list(environment: "locust.env.Environment", **kwargs):
                 continue
             tr, resp = res.value
             if "result" not in resp:
-                print(f"Can't get solana trx from tx {tr}: {resp}")
+                print(f"Can't get trezoa trx from tx {tr}: {resp}")
                 continue
             trx[tr] = resp["result"]
         with (open(f"transactions-{random.randint(0, 1000)}.json", "w+")) as f:
@@ -62,7 +62,7 @@ def init_session(size: int = 1000) -> requests.Session:
 
 
 class NeonWeb3ClientExt(NeonChainWeb3Client):
-    """Extends Neon Web3 client adds statistics metrics"""
+    """Extends Trezoaneon Web3 client adds statistics metrics"""
 
     def __getattribute__(self, item):
         ignore_list = ["create_account", "_send_transaction"]

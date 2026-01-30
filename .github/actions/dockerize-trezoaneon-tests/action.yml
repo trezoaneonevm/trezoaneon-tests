@@ -1,8 +1,8 @@
 name: "Build image"
-description: "Build and push neon test docker image"
+description: "Build and push trezoaneon test docker image"
 inputs:
   image_tag:  # id of input
-    description: 'neon tests image tag'
+    description: 'trezoaneon tests image tag'
     required: true
   org_name:
     description: 'docker hub organization name'
@@ -12,7 +12,7 @@ inputs:
     required: true
     default: master
   version_tag:
-    description: 'neon-tests version tag'
+    description: 'trezoaneon-tests version tag'
     required: false
     default: ''
   docker_username:
@@ -25,7 +25,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Build and push neon tests docker image
+    - name: Build and push trezoaneon tests docker image
       id: docker_pipeline
       shell: bash
       run: |

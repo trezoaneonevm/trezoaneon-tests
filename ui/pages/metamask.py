@@ -103,17 +103,17 @@ class MetaMaskAccountsPage(BasePage):
     @property
     def neon_balance(self) -> float:
         self.switch_assets()
-        return self._get_balance(self.active_account, libs.Tokens.neon.name)
+        return self._get_balance(self.active_account, libs.Tokens.trezoaneon.name)
 
     @property
     def sol_balance(self) -> float:
         self.switch_assets()
-        return self._get_balance(self.active_account, libs.Tokens.sol.name)
+        return self._get_balance(self.active_account, libs.Tokens.trz.name)
 
     @property
     def wsol_balance(self) -> float:
         self.switch_assets()
-        return self._get_balance(self.active_account, libs.Tokens.sol.name)
+        return self._get_balance(self.active_account, libs.Tokens.trz.name)
 
     @property
     def usdt_balance(self) -> float:

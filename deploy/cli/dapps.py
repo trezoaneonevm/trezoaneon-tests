@@ -11,7 +11,7 @@ from scp import SCPClient
 
 from deploy.cli.network_manager import NetworkManager
 
-from solana.transaction import Signature
+from trezoa.transaction import Signature
 from deploy.cli import faucet as faucet_cli
 from utils.web3client import NeonChainWeb3Client
 from utils.solana_client import SolanaClient
@@ -23,13 +23,13 @@ TF_CWD = "deploy/aws"
 TF_ENV = {
     "AWS_SECRET_ACCESS_KEY": os.environ.get("AWS_SECRET_ACCESS_KEY"),
     "AWS_ACCESS_KEY_ID": os.environ.get("AWS_ACCESS_KEY_ID"),
-    "AWS_S3_BUCKET": os.environ.get("AWS_S3_BUCKET", "neon-tests-dapps"),
+    "AWS_S3_BUCKET": os.environ.get("AWS_S3_BUCKET", "trezoaneon-tests-dapps"),
     "AWS_REGION": os.environ.get("AWS_REGION", "us-east-2"),
     "TF_VAR_branch": "develop",
     "TF_VAR_proxy_container_tag": os.environ.get("NEON_PROXY_TAG", "latest"),
     "TF_VAR_neon_evm_container_tag": os.environ.get("NEON_EVM_TAG", "latest"),
     "TF_VAR_faucet_container_tag": os.environ.get("NEON_FAUCET_TAG", "latest"),
-    "TF_STATE_KEY": f"neon-tests/{os.environ.get('GITHUB_RUN_ID', '0')}",
+    "TF_STATE_KEY": f"trezoaneon-tests/{os.environ.get('GITHUB_RUN_ID', '0')}",
 }
 
 TF_ENV.update(
@@ -136,7 +136,7 @@ def download_remote_docker_logs():
     ssh_client.load_system_host_keys()
     ssh_client.connect(solana_ip, username="ubuntu", key_filename=ssh_key, timeout=120)
 
-    upload_service_logs(ssh_client, "solana", artifact_logs)
+    upload_service_logs(ssh_client, "trezoa", artifact_logs)
 
     ssh_client.connect(proxy_ip, username="ubuntu", key_filename=ssh_key, timeout=120)
     services = ["postgres", "dbcreation", "indexer", "proxy", "faucet"]

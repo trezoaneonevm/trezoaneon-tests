@@ -1,16 +1,16 @@
 import allure
 import pytest
-from solana.keypair import Keypair
+from trezoa.keypair import Keypair
 
 from integration.tests.basic.helpers.basic import BaseMixin
 
-NAME = "Metaplex"
+NAME = "Trezoaplex"
 SYMBOL = "MPX"
 URI = "uri"
 
 
 @allure.feature("EVM tests")
-@allure.story("Verify precompiled metaplex contract")
+@allure.story("Verify precompiled trezoaplex contract")
 class TestPrecompiledMetaplex(BaseMixin):
 
     @pytest.fixture(scope="class")
@@ -31,20 +31,20 @@ class TestPrecompiledMetaplex(BaseMixin):
         mint = log["args"]["value"]
         return mint
 
-    def test_create_metadata(self, metaplex):
+    def test_create_metadata(self, trezoaplex):
         mint = Keypair.generate()
         tx = self.create_contract_call_tx_object(self.sender_account)
-        instruction_tx = metaplex.functions.createMetadata(
+        instruction_tx = trezoaplex.functions.createMetadata(
             bytes(mint.public_key), NAME, SYMBOL, URI
         ).build_transaction(tx)
 
         receipt = self.web3_client.send_transaction(self.sender_account, instruction_tx)
         assert receipt["status"] == 1
 
-    def test_create_master_edition(self, metaplex):
+    def test_create_master_edition(self, trezoaplex):
         mint = Keypair.generate()
         tx = self.create_contract_call_tx_object(self.sender_account)
-        instruction_tx = metaplex.functions.createMasterEdition(
+        instruction_tx = trezoaplex.functions.createMasterEdition(
             bytes(mint.public_key), 0
         ).build_transaction(tx)
 

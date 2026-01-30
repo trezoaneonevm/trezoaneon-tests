@@ -18,4 +18,4 @@ Supported precompiled contracts:
 | TestPrecompiledContracts::test_staticcall_via_contract   | Call precompiled contract from contract via staticcall   |         |
 | TestPrecompiledContracts::test_delegatecall_via_contract | Call precompiled contract from contract via delegatecall |         |
 | TestPrecompiledContracts::test_call_via_send_trx         | Call precompiled contract from contract in transaction   |         |
-| TestPrecompiledContracts::test_send_neon_without_data    | Send neon to precompiled contract                        |         |
+| TestPrecompiledContracts::test_send_neon_without_data    | Send trezoaneon to precompiled contract                        |         |

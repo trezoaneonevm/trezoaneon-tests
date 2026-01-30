@@ -13,11 +13,11 @@ on:
           - devnet
       runner:
         type: choice
-        default: neon-hosted
+        default: trezoaneon-hosted
         required: true
         description: "Where to run tests (our runner or github)"
         options:
-          - neon-hosted
+          - trezoaneon-hosted
           - aws-hosted
           - ubuntu-20.04
       jobsNumber:
@@ -28,7 +28,7 @@ on:
 env:
   JOBS_NUMBER: "8"
   NETWORK: night-stand
-  RUNNER: neon-hosted
+  RUNNER: trezoaneon-hosted
   IMAGE:  ${{ vars.DOCKERHUB_ORG_NAME }}/neon_tests
   CONTAINER:  oz-${{ github.run_id }}
   BUILD_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -39,8 +39,8 @@ jobs:
     runs-on: ubuntu-20.04
     steps:
       - uses: actions/checkout@v3
-      - name: "Dockerize neon tests"
-        uses: ./.github/actions/dockerize-neon-tests
+      - name: "Dockerize trezoaneon tests"
+        uses: ./.github/actions/dockerize-trezoaneon-tests
         with:
           image_tag: ${{ github.sha }}
           org_name: ${{ vars.DOCKERHUB_ORG_NAME }}

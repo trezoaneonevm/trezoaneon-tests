@@ -46,10 +46,10 @@ RUN apt install -y libxkbcommon0 \
 COPY ./deploy/requirements/* /opt/
 RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10
 RUN pip3 install -r /opt/click.txt -r /opt/prod.txt
-COPY ./deploy/oz/run-full-test-suite.sh /opt/neon-tests/
+COPY ./deploy/oz/run-full-test-suite.sh /opt/trezoaneon-tests/
 
-WORKDIR /opt/neon-tests
-ADD ./ /opt/neon-tests
+WORKDIR /opt/trezoaneon-tests
+ADD ./ /opt/trezoaneon-tests
 RUN python3 ./clickfile.py update-contracts
 
 # Install UI requirements

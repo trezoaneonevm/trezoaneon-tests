@@ -4,11 +4,11 @@ import math
 import random
 
 import base58
-from solana.publickey import PublicKey
-from solana.system_program import SYS_PROGRAM_ID
-from solana.transaction import AccountMeta, TransactionInstruction
-from spl.token.constants import ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID
-from spl.token.instructions import get_associated_token_address
+from trezoa.publickey import PublicKey
+from trezoa.system_program import SYS_PROGRAM_ID
+from trezoa.transaction import AccountMeta, TransactionInstruction
+from tpl.token.constants import ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID
+from tpl.token.instructions import get_associated_token_address
 
 COMPUTE_BUDGET_ID: PublicKey = PublicKey(
     "ComputeBudget111111111111111111111111111111")

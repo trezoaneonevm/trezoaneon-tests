@@ -32,8 +32,8 @@ def arg_parser(parser):
 
 @events.test_start.add_listener
 def make_env_preparation(environment, **kwargs):
-    neon = NeonGlobalEnv()
-    environment.shared = neon
+    trezoaneon = NeonGlobalEnv()
+    environment.shared = trezoaneon
 
 
 @events.test_start.add_listener

@@ -1,5 +1,5 @@
-UNISWAP_REPO_URL = "https://github.com/gigimon/Uniswap-V2-NEON.git"
-UNISWAP_TMP_DIR = "/tmp/uniswap-neon"
+UNISWAP_REPO_URL = "https://github.com/gigimon/Uniswap-V2-TREZOANEON.git"
+UNISWAP_TMP_DIR = "/tmp/uniswap-trezoaneon"
 MAX_UINT_256 = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
 
 
@@ -35,7 +35,7 @@ def deploy_uniswap(environment: "locust.env.Environment", **kwargs):
     LOG.info("Deploy ERC20 tokens for Uniswap")
     for token in erc20_contracts:
         erc_contract, _ = neon_client.deploy_and_get_contract(
-            str(uniswap_path / "contracts/v2-core/test/ERC20.sol"),
+            str(uniswap_path / "contracts/v2-core/test/ERC20.trz"),
             account=eth_account,
             version="0.5.16",
             constructor_args=[web3.Web3.to_wei(10000000000, "ether")],
@@ -43,14 +43,14 @@ def deploy_uniswap(environment: "locust.env.Environment", **kwargs):
         erc20_contracts[token] = erc_contract
     LOG.info("Deploy Uniswap factory")
     uniswap2_factory, _ = neon_client.deploy_and_get_contract(
-        str(uniswap_path / "contracts/v2-core/UniswapV2Factory.sol"),
+        str(uniswap_path / "contracts/v2-core/UniswapV2Factory.trz"),
         account=eth_account,
         version="0.5.16",
         constructor_args=[eth_account.address],
     )
     LOG.info("Deploy Uniswap router")
     uniswap2_router, _ = neon_client.deploy_and_get_contract(
-        str(uniswap_path / "contracts/v2-periphery/UniswapV2Router02.sol"),
+        str(uniswap_path / "contracts/v2-periphery/UniswapV2Router02.trz"),
         account=eth_account,
         version="0.6.6",
         import_remapping={"@uniswap": str(uniswap_path / "node_modules/@uniswap")},
@@ -87,7 +87,7 @@ def deploy_uniswap(environment: "locust.env.Environment", **kwargs):
     ).call()
 
     pair_contract_interface = helpers.get_contract_interface(
-        str(uniswap_path / "contracts/v2-core/UniswapV2Pair.sol"), version="0.5.16"
+        str(uniswap_path / "contracts/v2-core/UniswapV2Pair.trz"), version="0.5.16"
     )
 
     pair1_contract = neon_client.eth.contract(address=pair1_address, abi=pair_contract_interface["abi"])

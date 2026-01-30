@@ -23,14 +23,14 @@ This file contains a lot of utilities to work with this repository, such as:
 
 ## Install dependencies
 
-Please use clickfile.py to install deps because our web3 has conflicts with solana package, and this problem is resolved in:
+Please use clickfile.py to install deps because our web3 has conflicts with trezoa package, and this problem is resolved in:
 ```bash
 ./clickfile.py requirements
 ```
 
 ## Download test contracts
 
-To download test contracts from the Neon EVM repo, you need to use:
+To download test contracts from the Trezoaneon EVM repo, you need to use:
 
 ```bash
 ./clickfile.py contracts

@@ -2,19 +2,19 @@ import allure
 import pytest
 import web3
 from eth_utils import is_hex
-from solana.keypair import Keypair
-from solana.rpc.commitment import Confirmed
-from solana.rpc.types import TxOpts
-from solana.transaction import Transaction
+from trezoa.keypair import Keypair
+from trezoa.rpc.commitment import Confirmed
+from trezoa.rpc.types import TxOpts
+from trezoa.transaction import Transaction
 
 from integration.tests.basic.helpers.basic import BaseMixin
 from utils.consts import ZERO_HASH
 from utils.helpers import gen_hash_of_block
-from utils.metaplex import create_metadata_instruction_data, create_metadata_instruction
+from utils.trezoaplex import create_metadata_instruction_data, create_metadata_instruction
 
 DECIMALS = 9
-NAME = "SPL Token"
-SYMBOL = "SPL"
+NAME = "TPL Token"
+SYMBOL = "TPL"
 
 
 class Mint:
@@ -38,7 +38,7 @@ class Account:
 
 
 @allure.feature("EVM tests")
-@allure.story("Verify precompiled spl token contract")
+@allure.story("Verify precompiled tpl token contract")
 class TestPrecompiledSplToken(BaseMixin):
     def get_account(self, contract, account):
         mint_acc = contract.functions.findAccount(account.address).call()
@@ -190,7 +190,7 @@ class TestPrecompiledSplToken(BaseMixin):
     def test_get_account_invalid_account(self, spl_token_caller, token_mint):
         with pytest.raises(
             web3.exceptions.ContractLogicError,
-            match="Solana Program Error: An account's data contents was invalid",
+            match="Trezoa Program Error: An account's data contents was invalid",
         ):
             spl_token_caller.functions.getAccount(token_mint).call()
 

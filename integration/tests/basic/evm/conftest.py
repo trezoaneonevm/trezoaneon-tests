@@ -21,17 +21,17 @@ def metaplex_caller(web3_client, class_account):
 
 
 @pytest.fixture(scope="class")
-def metaplex(web3_client):
-    contract_interface = helpers.get_contract_interface("Metaplex", "0.8.10",
-                                                        contract_name="Metaplex")
+def trezoaplex(web3_client):
+    contract_interface = helpers.get_contract_interface("Trezoaplex", "0.8.10",
+                                                        contract_name="Trezoaplex")
     contract = web3_client.eth.contract(address=METAPLEX_ADDRESS,
                                         abi=contract_interface["abi"])
     return contract
 
 
 @pytest.fixture(scope="class")
-def spl_token(web3_client):
-    contract_interface = helpers.get_contract_interface("SPLToken", "0.8.10")
+def tpl_token(web3_client):
+    contract_interface = helpers.get_contract_interface("TPLToken", "0.8.10")
     contract = web3_client.eth.contract(address=SPL_TOKEN_ADDRESS,
                                         abi=contract_interface["abi"])
     return contract

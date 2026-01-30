@@ -1,7 +1,7 @@
 import allure
 import pytest
 
-from pythclient.solana import SolanaClient
+from pythclient.trezoa import SolanaClient
 from _pytest.config import Config
 
 from utils.prices import get_sol_price, get_neon_price
@@ -9,17 +9,17 @@ from utils.prices import get_sol_price, get_neon_price
 
 @pytest.fixture(scope="session")
 def sol_price() -> float:
-    """Get SOL price from Solana mainnet"""
+    """Get TRZ price from Trezoa mainnet"""
     price = get_sol_price()
-    with allure.step(f"SOL price {price}$"):
+    with allure.step(f"TRZ price {price}$"):
         return price
 
 
 @pytest.fixture(scope="session")
 def neon_price() -> float:
-    """Get SOL price from Solana mainnet"""
+    """Get TRZ price from Trezoa mainnet"""
     price = get_neon_price()
-    with allure.step(f"NEON price {price}$"):
+    with allure.step(f"TREZOANEON price {price}$"):
         return price
 
 

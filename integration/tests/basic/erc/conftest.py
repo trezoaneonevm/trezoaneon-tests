@@ -3,10 +3,10 @@ import string
 
 import pytest
 from _pytest.config import Config
-from solana.publickey import PublicKey
-from solana.rpc.types import TxOpts
-from solana.transaction import Transaction
-from spl.token.instructions import (
+from trezoa.publickey import PublicKey
+from trezoa.rpc.types import TxOpts
+from trezoa.transaction import Transaction
+from tpl.token.instructions import (
     create_associated_token_account,
     get_associated_token_address,
 )

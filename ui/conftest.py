@@ -11,7 +11,7 @@ from playwright.sync_api import Page
 from ui import libs
 
 PLATFORM_NETWORKS = {
-    "night-stand": "NEON EVM night-stand",
+    "night-stand": "TREZOANEON EVM night-stand",
     "devnet": "NeonEVM DevNet",
 }
 
