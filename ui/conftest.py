@@ -19,7 +19,7 @@ CHROME_TAR_PATH = pathlib.Path(__file__).absolute().parent / "extensions" / "dat
 CHROME_DATA_PATH = (
     pathlib.Path(__file__).absolute().parent.parent / "chrome-data" / uuid.uuid4().hex
 )
-"""CHROME_DATA_PATH is temporary local destination in project to untar chrome data directory and plugins"""
+"""CHROME_DATA_PATH is temporary local destination in trezoa to untar chrome data directory and plugins"""
 
 
 @pytest.fixture(scope="session")

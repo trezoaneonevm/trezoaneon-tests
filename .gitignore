@@ -55,7 +55,7 @@ cmake-build-*/
 # Mongo Explorer plugin
 .idea/**/mongoSettings.xml
 
-# File-based project format
+# File-based trezoa format
 *.iws
 
 # IntelliJ
@@ -199,11 +199,11 @@ ENV/
 env.bak/
 venv.bak/
 
-# Spyder project settings
+# Spyder trezoa settings
 .spyderproject
 .spyproject
 
-# Rope project settings
+# Rope trezoa settings
 .ropeproject
 
 # mkdocs documentation

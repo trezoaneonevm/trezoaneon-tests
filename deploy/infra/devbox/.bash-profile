@@ -8,11 +8,11 @@ export LANG=C.UTF-8
 export DOCKER_HOST=unix:///var/run/docker.sock
 
 # Python
-export PYTHONPATH=${PYTHONPATH:-.}:/neon-tests
+export PYTHONPATH=${PYTHONPATH:-.}:/trezoaneon-tests
 export PYTHONDONTWRITEBYTECODE=1
 
 # Aliases
-export SOURCE_DIR="/neon-tests"
+export SOURCE_DIR="/trezoaneon-tests"
 alias cli=${SOURCE_DIR}/clickfile.py
 
 # Run on startup deployment

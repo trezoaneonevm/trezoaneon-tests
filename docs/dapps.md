@@ -1,6 +1,6 @@
 # dApps testing
 
-This project includes GHA Workflow for regular testing DApps like Uniswap V2, AAVE, and more.
+This trezoa includes GHA Workflow for regular testing DApps like Uniswap V2, AAVE, and more.
 This workflow is triggered by cron every Sunday at 01:00 UTC and runs DApp tests, gets a cost report from these tests, and shows this report.
 
 1. Uniswap V2

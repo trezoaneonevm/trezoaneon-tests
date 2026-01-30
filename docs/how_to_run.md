@@ -8,7 +8,7 @@ Then you need to install a main dependency for the CLI utility:
 pip3 install click==8.0.3
 ```
 
-After this, you can use from the project root directory:
+After this, you can use from the trezoa root directory:
 
 ```bash
 ./clickfile.py --help
