@@ -51,7 +51,7 @@ class TestERC721(BaseMixin):
         metadata = trezoaplex.get_metadata(self.sol_client, solana_acc)
         assert metadata["mint"] == solana_acc.encode("utf-8")
         assert metadata["data"]["name"] == "Trezoaplex"
-        assert metadata["data"]["symbol"] == "MPL"
+        assert metadata["data"]["symbol"] == "TPL"
         assert metadata["is_mutable"] is False
 
     def test_mint(self, erc721):
@@ -105,7 +105,7 @@ class TestERC721(BaseMixin):
 
     def test_symbol(self, erc721):
         symbol = erc721.contract.functions.symbol().call()
-        assert symbol == "MPL"
+        assert symbol == "TPL"
 
     def test_balanceOf(self, erc721):
         balance_before = erc721.contract.functions.balanceOf(
